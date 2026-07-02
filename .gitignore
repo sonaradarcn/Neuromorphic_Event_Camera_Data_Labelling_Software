@@ -25,3 +25,11 @@ Thumbs.db
 
 # Archives
 *.zip
+
+# MCP runtime/state (generated at runtime, not source)
+prototype/backend/sessions/
+prototype/backend/autolabel_v2/results/
+prototype/backend/active_project.json
+prototype/backend/mcp_config.json
+prototype/backend/mcp_status.json
+prototype/backend/mcp_oplog.jsonl

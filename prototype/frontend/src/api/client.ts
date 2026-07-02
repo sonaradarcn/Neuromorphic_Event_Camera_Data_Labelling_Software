@@ -440,6 +440,80 @@ export async function getStats(datasetId: string): Promise<{ total: number; unla
   return response.json();
 }
 
+// ─── Active-project heartbeat + MCP sync ──────────────────────────────
+// Tell the backend which project the frontend currently has open (or null on
+// close/unload). Fire-and-forget: errors are swallowed and keepalive lets the
+// unload-time call survive the page tear-down.
+export function setActiveProject(datasetId: string | null): void {
+  try {
+    fetch(`${API}/frontend/active`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ dataset_id: datasetId }),
+      keepalive: true,
+    }).catch(() => { /* best-effort heartbeat */ });
+  } catch { /* best-effort heartbeat */ }
+}
+
+export type SyncInfo = {
+  labels_revision: number;
+  revision_source: "user" | "mcp" | null;
+  active: boolean;
+  mcp: {
+    state: "idle" | "working";
+    detail: string;
+    dataset_id: string | null;
+    session_id: string | null;
+    ts: number;
+  } | null;
+};
+
+export async function getSync(datasetId: string): Promise<SyncInfo> {
+  const response = await fetch(`${API}/datasets/${datasetId}/sync`);
+  if (!response.ok) throw new Error(await response.text());
+  return response.json();
+}
+
+// ─── MCP management ───────────────────────────────────────────────────
+
+export type McpConfig = {
+  enabled: boolean;
+  installed: { mcp_json: boolean; mcp_package: boolean };
+  install_prompt: string;
+};
+
+export type McpOp = {
+  ts: number; // epoch seconds
+  detail: string;
+  dataset_id: string | null;
+  session_id: string | null;
+};
+
+export async function getMcpConfig(): Promise<McpConfig> {
+  const response = await fetch(`${API}/mcp/config`);
+  if (!response.ok) throw new Error(await response.text());
+  return response.json();
+}
+
+export async function setMcpEnabled(enabled: boolean): Promise<{ ok: boolean; enabled: boolean }> {
+  const response = await fetch(`${API}/mcp/config`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ enabled }),
+  });
+  if (!response.ok) throw new Error(await response.text());
+  return response.json();
+}
+
+export async function getMcpOplog(limit = 50): Promise<McpOp[]> {
+  const url = new URL(`${API}/mcp/oplog`, window.location.origin);
+  url.searchParams.set("limit", String(limit));
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(await response.text());
+  const data = (await response.json()) as { ops?: McpOp[] };
+  return data.ops ?? [];
+}
+
 // ─── Cache management ─────────────────────────────────────────────────
 
 export type CacheEntry = {

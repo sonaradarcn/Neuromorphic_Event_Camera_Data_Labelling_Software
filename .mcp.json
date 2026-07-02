@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "event_label_studio": {
+      "command": "C:\\Users\\sonar\\.conda\\envs\\eventcamera-blender\\python.exe",
+      "args": ["-m", "mcp_server.server"],
+      "cwd": "prototype/backend"
+    }
+  }
+}

@@ -370,8 +370,45 @@ input, select { width: 100%; border: 1px solid var(--border-input); background: 
   white-space: nowrap;
   overflow: hidden;
 }
-.statusBar .statusText { overflow: hidden; text-overflow: ellipsis; flex: 1; }
-.statusBar .statusRight { display: flex; gap: 12px; align-items: center; margin-left: auto; }
+/* Status text now lives as the first item of the right group; cap its width so
+   a long message (e.g. "Loaded 66 chunks in 31.9s") ellipsises instead of
+   pushing the counts / GPU / FPS out of view. */
+.statusBar .statusText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  min-width: 0; max-width: 340px; }
+.statusBar .statusRight { display: flex; gap: 12px; align-items: center; margin-left: auto; min-width: 0; }
+
+/* MCP presence chip (bottom-left). Borderless + clickable — opens the recent-ops
+   log. Dot and label share a horizontal centerline. */
+.mcpChip {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: none;
+  padding: 1px 2px;
+  border: none; background: none;
+  border-radius: 10px;
+  color: var(--text-secondary);
+  font: inherit; line-height: 1.4;
+  max-width: 260px; overflow: hidden;
+  cursor: pointer;
+}
+.mcpChip:hover { color: var(--text-primary); }
+.mcpChip__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mcpChip__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mcpChip--idle .mcpChip__dot { background: var(--success, #4caf50); }
+.mcpChip--working .mcpChip__dot { background: var(--warning, #e0a000); animation: mcpPulse 1.2s ease-in-out infinite; }
+@keyframes mcpPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* MCP recent-operations dialog (opened from the status-bar chip). */
+.mcpOpsBody { padding: 8px 12px; overflow: auto; max-height: 50vh; }
+.mcpOpsEmpty { padding: 24px 8px; text-align: center; font-size: 12px; color: var(--text-muted); }
+.mcpOpsList { display: flex; flex-direction: column; }
+.mcpOpsRow { display: flex; align-items: baseline; gap: 10px;
+  padding: 4px 4px; font-size: 12px; border-bottom: 1px solid var(--border); }
+.mcpOpsRow:last-child { border-bottom: none; }
+.mcpOpsTime { flex-shrink: 0; color: var(--text-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums; }
+.mcpOpsDetail { flex: 1; min-width: 0; color: var(--text-body); word-break: break-word; }
+.mcpOpsDataset { flex-shrink: 0; color: var(--text-muted); }
 
 /* ===== Progress overlay ===== */
 /* Full-window modal: covers everything and captures clicks so no other control
@@ -505,6 +542,16 @@ input, select { width: 100%; border: 1px solid var(--border-input); background: 
   font-size: 11px; font-weight: 600; color: #fff;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.7); }
 .settingsHint { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+/* MCP management section */
+.mcpInstallRow { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-primary); }
+.mcpInstallMark { flex-shrink: 0; width: 16px; text-align: center; font-weight: 700; }
+.mcpInstallMark.ok { color: var(--success, #2ecc71); }
+.mcpInstallMark.bad { color: #e74c3c; }
+.mcpPromptBox { width: 100%; box-sizing: border-box; resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+  line-height: 1.5; padding: 8px 10px; border-radius: 5px;
+  border: 1px solid var(--border-input); background: var(--surface-input); color: var(--text-primary); }
+.mcpCopyRow { display: flex; justify-content: flex-end; }
 /* Shortcuts + About sections (moved from the old Help menu) */
 .settingsShortcuts { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .settingsShortcutRow { display: flex; align-items: center; gap: 12px; }

@@ -55,6 +55,7 @@ type Props = {
   trackCancel: () => void;
   trackSetDirection: (d: "forward" | "backward") => void;
   status: string;
+  mcpStatus: { state: "idle" | "working"; detail: string };
   progress: ProgressState;
   stats: StatsData;
   newLabelName: string;
@@ -346,6 +347,7 @@ export function AppShell(props: Props) {
       </main>
       <StatusBar
         status={props.status}
+        mcpStatus={props.mcpStatus}
         payloadCount={props.visibleEventCount}
         selectedCount={props.selectedIds.size}
         gpuName={gpuName}

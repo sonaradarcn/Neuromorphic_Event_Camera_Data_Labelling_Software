@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { command, exportLabels, fetchChunk, fetchChunkManifest, fetchPoints, getLabelSchema, getStats, getTask, listCache, listDatasetIds, listRecordings, openDatasetAsync, propagateTrack, renderVideoStart, renderVideoUrl, selectComponent as selectComponentApi, updateLabelsBinary, updateLabelsByFilter, uploadFile, type ExportParams, type RenderVideoParams } from "../api/client";
+import { command, exportLabels, fetchChunk, fetchChunkManifest, fetchPoints, getLabelSchema, getStats, getSync, getTask, listCache, listDatasetIds, listRecordings, openDatasetAsync, propagateTrack, renderVideoStart, renderVideoUrl, selectComponent as selectComponentApi, setActiveProject, updateLabelsBinary, updateLabelsByFilter, uploadFile, type ExportParams, type RenderVideoParams } from "../api/client";
 import type { ChunkManifest, ChunkManifestEntry } from "../api/types";
 import type { DatasetMeta, LabelClass, PointPayload, Recording } from "../api/types";
 import type { PointInfo, ToolMode, SelectionOp, FilterPreview } from "../pointcloud/PointCloudView";
@@ -111,6 +111,14 @@ export function useAppState() {
   const [filterPreview, setFilterPreview] = useState<FilterPreview | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [status, setStatus] = useState("Ready");
+  // MCP presence, surfaced as a small chip in the status bar. Always shown
+  // (defaults to idle when the MCP has not run yet); the /sync poll below
+  // updates it while a project is open.
+  const MCP_IDLE = { state: "idle" as const, detail: "" };
+  const [mcpStatus, setMcpStatus] = useState<{ state: "idle" | "working"; detail: string }>(MCP_IDLE);
+  // Last labels_revision we saw from /sync — a ref so the poll can compare
+  // without re-subscribing each render.
+  const lastRevisionRef = useRef<number | null>(null);
   const [progress, setProgress] = useState<ProgressState>({ visible: false, value: 0, title: "", detail: "", elapsed: 0 });
   const [renderVideoVisible, setRenderVideoVisible] = useState(false);
   const openRenderVideo = useCallback(() => setRenderVideoVisible(true), []);
@@ -223,6 +231,9 @@ export function useAppState() {
         if (current.status === "ready" && current.dataset_id && current.meta) {
           window.clearInterval(timer);
           setDatasetId(current.dataset_id);
+          // Announce the newly-open project to the backend (heartbeat starts
+          // in a useEffect keyed on datasetId; this fires the first beat now).
+          setActiveProject(current.dataset_id);
           setMeta(current.meta);
           setStartUs(current.meta.t_min_us);
           setEndUs(current.meta.t_max_us);
@@ -324,12 +335,15 @@ export function useAppState() {
   }, [datasetId, showMessage, unlabeledColor, polarityContrast]);
 
   const closeProject = useCallback(() => {
+    setActiveProject(null);
     setDatasetId("");
     setMeta(null);
     setPayload(null);
     setLabels([]);
     setSelectedIds(new Set());
     setStats(null);
+    setMcpStatus(MCP_IDLE);
+    lastRevisionRef.current = null;
     setStatus("Project closed");
     setProgress({ visible: false, value: 0, title: "", detail: "", elapsed: 0 });
   }, []);
@@ -583,6 +597,57 @@ export function useAppState() {
     if (!datasetId) return;
     invalidateChunks();
   }, [datasetId, invalidateChunks]);
+
+  // ── Active-project heartbeat ──────────────────────────────────────────
+  // While a project is open, re-announce it every 10s so the backend knows the
+  // frontend is still viewing it, and drop the claim on unmount / project
+  // change. A beforeunload listener clears the claim if the tab closes.
+  useEffect(() => {
+    if (!datasetId) return;
+    const beat = window.setInterval(() => setActiveProject(datasetId), 10_000);
+    const onUnload = () => setActiveProject(null);
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      window.clearInterval(beat);
+      window.removeEventListener("beforeunload", onUnload);
+    };
+  }, [datasetId]);
+
+  // ── MCP sync polling ──────────────────────────────────────────────────
+  // Poll /sync every 4s while a project is open. Two jobs:
+  //  1. surface the MCP presence chip (only when the MCP targets THIS project
+  //     or no specific project), and
+  //  2. when the MCP has externally changed our labels (labels_revision rose
+  //     with revision_source === "mcp"), resync the visible view — reuse the
+  //     exact reload path undo/redo uses (loadPoints → invalidateChunks refetch
+  //     of the resident chunks + refreshStats for the histogram). We skip
+  //     "user" bumps: those are our own optimistic edits echoing back.
+  useEffect(() => {
+    if (!datasetId) return;
+    let cancelled = false;
+    const poll = async () => {
+      try {
+        const info = await getSync(datasetId);
+        if (cancelled) return;
+        const m = info.mcp;
+        if (m && (m.dataset_id === datasetId || m.dataset_id == null)) {
+          setMcpStatus({ state: m.state, detail: m.detail });
+        } else {
+          setMcpStatus(MCP_IDLE);
+        }
+        const prev = lastRevisionRef.current;
+        lastRevisionRef.current = info.labels_revision;
+        if (prev != null && info.labels_revision > prev && info.revision_source === "mcp") {
+          loadPoints();
+          refreshStats();
+          setStatus("MCP updated labels — view synced");
+        }
+      } catch { /* backend may be briefly down — ignore */ }
+    };
+    poll();
+    const timer = window.setInterval(poll, 4_000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [datasetId, loadPoints, refreshStats]);
 
   const addToSelection = useCallback((ids: number[]) => {
     setSelectedIds(prev => {
@@ -1452,7 +1517,7 @@ export function useAppState() {
     colorMode, pointSizeScale,
     unlabeledColor, setUnlabeledColor, polarityContrast, setPolarityContrast,
     settingsVisible, settingsSection, openSettings, closeSettings,
-    selectedIds, status, progress, stats, newLabelName, pointInfo, tooltipRef,
+    selectedIds, status, mcpStatus, progress, stats, newLabelName, pointInfo, tooltipRef,
     toolMode, brushRadius, selectThrough,
     xyRotation, rotateXyView, xyFlipY, toggleXyFlipY, xyFlipX, toggleXyFlipX,
     recents, refreshRecents, closeProject,

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import collections
+import importlib.util
 import json
 import mimetypes
 import os
@@ -20,7 +21,7 @@ import numpy as np
 
 from binary_api import iter_pack_arrays, pack_arrays  # noqa: F401
 from cache_store import CacheStore
-from config import CACHE_DIR, DEFAULT_SAMPLE, OUTPUT_DIR, PROTOTYPE_ROOT, RECORDINGS_DIR
+from config import CACHE_DIR, DEFAULT_SAMPLE, OUTPUT_DIR, PROTOTYPE_ROOT, RECORDINGS_DIR, ROOT
 from export import colors_for, export_outputs
 from labels import LabelManager
 from sampling import coordinate_positions, filter_indices, time_stratified_indices
@@ -36,6 +37,49 @@ tasks: dict[str, dict] = {}
 ALLOWED_ROOTS = [RECORDINGS_DIR.resolve(), CACHE_DIR.resolve(), OUTPUT_DIR.resolve()]
 
 app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024
+
+# ─────────── Frontend/MCP coordination files ───────────
+# active_project.json — which dataset the frontend currently has open (the MCP
+# server refuses to touch a dataset that isn't open here). mcp_status.json is
+# written by the MCP server; we only read it back to the frontend via /sync.
+BACKEND_DIR = Path(__file__).resolve().parent
+ACTIVE_PROJECT_FILE = BACKEND_DIR / "active_project.json"
+MCP_STATUS_FILE = BACKEND_DIR / "mcp_status.json"
+# mcp_config.json — the ELS Settings "MCP 管理" enable switch (missing => on).
+# mcp_oplog.jsonl — one line per completed MCP operation (written by the MCP
+# server) for the frontend "recent operations" dialog.
+MCP_CONFIG_FILE = BACKEND_DIR / "mcp_config.json"
+MCP_OPLOG_FILE = BACKEND_DIR / "mcp_oplog.jsonl"
+
+
+def _label_source() -> str:
+    """'mcp' when the label mutation came from the MCP server (it stamps the
+    X-ELS-Actor header), else 'user' for ordinary frontend edits."""
+    return "mcp" if request.headers.get("X-ELS-Actor") == "mcp" else "user"
+
+
+def _mcp_enabled() -> bool:
+    """Read the ELS Settings MCP enable switch. Missing/corrupt file => enabled."""
+    try:
+        return bool(json.loads(MCP_CONFIG_FILE.read_text(encoding="utf-8")).get("enabled", True))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError, OSError):
+        return True
+
+
+def bump_labels_revision(dataset_id: str, source: str) -> int:
+    """Increment ../cache/<ds>/labels_revision.json so the frontend can detect
+    that the on-disk labels changed under it (e.g. an MCP write) and refetch."""
+    path = store.dataset_dir(dataset_id) / "labels_revision.json"
+    try:
+        current = int(json.loads(path.read_text(encoding="utf-8")).get("revision", 0))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
+        current = 0
+    revision = current + 1
+    path.write_text(
+        json.dumps({"revision": revision, "source": source, "ts": time.time()}),
+        encoding="utf-8",
+    )
+    return revision
 
 # ─────────── Serve the built frontend (single-origin / production) ───────────
 # In dev the Vite server (:5173) proxies /api to here. In production there is no
@@ -142,6 +186,87 @@ def devlog_clear():
         if DEVLOG_FILE.exists():
             DEVLOG_FILE.unlink()
     return jsonify({"ok": True})
+
+
+@app.post("/api/frontend/active")
+def set_active_project():
+    """Record which dataset the frontend currently has open. The MCP server
+    reads active_project.json and refuses to process a dataset that isn't the
+    fresh, open one — so an agent can only ever touch the project the user is
+    actually looking at. A null dataset_id (project closed) still writes the
+    file so the gate goes stale immediately."""
+    body = request.get_json(force=True, silent=True) or {}
+    dataset_id = body.get("dataset_id")
+    ACTIVE_PROJECT_FILE.write_text(
+        json.dumps({"dataset_id": dataset_id, "ts": time.time()}),
+        encoding="utf-8",
+    )
+    return jsonify({"ok": True})
+
+
+# ─────────── MCP management (ELS Settings → MCP 管理) ───────────
+@app.get("/api/mcp/config")
+def get_mcp_config():
+    """Report the MCP enable switch plus install status, and a ready-to-paste
+    install prompt composed with THIS machine's real Python + repo paths."""
+    mcp_json = False
+    try:
+        p = ROOT / ".mcp.json"
+        mcp_json = p.exists() and "event_label_studio" in p.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        mcp_json = False
+    mcp_package = importlib.util.find_spec("mcp") is not None
+    PY = sys.executable
+    ROOTDIR = str(ROOT)
+    # Build the .mcp.json line without f-string interpolation so its literal
+    # braces are never treated as format fields.
+    json_line = ('{"mcpServers": {"event_label_studio": {"command": "' + PY
+                 + '", "args": ["-m", "mcp_server.server"], "cwd": "prototype/backend"}}}')
+    install_prompt = (
+        "Please install and register the Event Label Studio MCP server (for AI-assisted event point-cloud annotation):\n"
+        f'1. Make sure the mcp package is installed in this Python environment; if not, run: {PY} -m pip install "mcp[cli]"\n'
+        f"2. Write the following into {ROOTDIR}\\.mcp.json (or merge it into an existing mcpServers block):\n"
+        f"{json_line}\n"
+        "3. Restart Claude Code and approve the event_label_studio server when prompted.\n"
+        "4. Run `claude mcp list` to verify the connection; then start ELS (run.bat) and open a project in the frontend so Claude Code can annotate it."
+    )
+    return jsonify({
+        "enabled": _mcp_enabled(),
+        "installed": {"mcp_json": mcp_json, "mcp_package": mcp_package},
+        "install_prompt": install_prompt,
+    })
+
+
+@app.post("/api/mcp/config")
+def set_mcp_config():
+    body = request.get_json(force=True, silent=True) or {}
+    enabled = bool(body.get("enabled", True))
+    MCP_CONFIG_FILE.write_text(json.dumps({"enabled": enabled}), encoding="utf-8")
+    return jsonify({"ok": True, "enabled": enabled})
+
+
+@app.get("/api/mcp/oplog")
+def get_mcp_oplog():
+    """Return the recent MCP operations (newest first) for the frontend dialog."""
+    limit = max(1, min(request.args.get("limit", default=50, type=int) or 50, 200))
+    try:
+        lines = MCP_OPLOG_FILE.read_text(encoding="utf-8").splitlines()
+    except (FileNotFoundError, OSError):
+        return jsonify({"ops": []})
+    ops = []
+    for line in reversed(lines):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            d = json.loads(line)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        ops.append({"ts": d.get("ts"), "detail": d.get("detail"),
+                    "dataset_id": d.get("dataset_id"), "session_id": d.get("session_id")})
+        if len(ops) >= limit:
+            break
+    return jsonify({"ops": ops})
 
 
 def _validate_path(path: Path) -> Path:
@@ -378,16 +503,22 @@ def put_schema(dataset_id: str):
 
 @app.post("/api/datasets/<dataset_id>/labels/update")
 def update_labels(dataset_id: str):
+    if _label_source() == "mcp" and not _mcp_enabled():
+        return jsonify({"error": "MCP is disabled in ELS settings"}), 403
     body = request.get_json(force=True)
     if len(body.get("event_ids", [])) > 50_000:
         return jsonify({"error": "JSON label update is capped at 50000 IDs. Use /labels/update_by_filter for large selections."}), 413
-    return jsonify(labels.update(dataset_id, body.get("event_ids", []), int(body.get("label", -1)), body.get("operation", "assign")))
+    result = labels.update(dataset_id, body.get("event_ids", []), int(body.get("label", -1)), body.get("operation", "assign"))
+    bump_labels_revision(dataset_id, _label_source())
+    return jsonify(result)
 
 
 @app.post("/api/datasets/<dataset_id>/labels/update_by_filter")
 def update_labels_by_filter(dataset_id: str):
+    if _label_source() == "mcp" and not _mcp_enabled():
+        return jsonify({"error": "MCP is disabled in ELS settings"}), 403
     body = request.get_json(force=True)
-    return jsonify(labels.update_by_filter(
+    result = labels.update_by_filter(
         dataset_id,
         label=int(body.get("label", -1)),
         operation=body.get("operation", "assign"),
@@ -398,7 +529,9 @@ def update_labels_by_filter(dataset_id: str):
         x_max=body.get("x_max"),
         y_min=body.get("y_min"),
         y_max=body.get("y_max"),
-    ))
+    )
+    bump_labels_revision(dataset_id, _label_source())
+    return jsonify(result)
 
 
 @app.post("/api/datasets/<dataset_id>/labels/update.bin")
@@ -407,23 +540,31 @@ def update_labels_bin(dataset_id: str):
     event ids. One request, one lock, one in-place memmap write (no 50k JSON
     batching, no whole-array re-compress). Returns updated count, new
     label_version and a stats_delta the client folds into its counts."""
+    if _label_source() == "mcp" and not _mcp_enabled():
+        return jsonify({"error": "MCP is disabled in ELS settings"}), 403
     label = request.args.get("label", default=-1, type=int)
     operation = request.args.get("operation", default="assign", type=str)
     raw = request.get_data(cache=False, as_text=False)
     if len(raw) % 4 != 0:
         return jsonify({"error": "Body must be little-endian uint32 IDs"}), 400
     ids = np.frombuffer(raw, dtype="<u4").astype(np.int64, copy=False)
-    return jsonify(labels.update_array(dataset_id, ids, label, operation))
+    result = labels.update_array(dataset_id, ids, label, operation)
+    bump_labels_revision(dataset_id, _label_source())
+    return jsonify(result)
 
 
 @app.post("/api/datasets/<dataset_id>/labels/undo")
 def undo(dataset_id: str):
-    return jsonify(labels.undo(dataset_id))
+    result = labels.undo(dataset_id)
+    bump_labels_revision(dataset_id, _label_source())
+    return jsonify(result)
 
 
 @app.post("/api/datasets/<dataset_id>/labels/redo")
 def redo(dataset_id: str):
-    return jsonify(labels.redo(dataset_id))
+    result = labels.redo(dataset_id)
+    bump_labels_revision(dataset_id, _label_source())
+    return jsonify(result)
 
 
 @app.get("/api/datasets/<dataset_id>/points.bin")
@@ -935,6 +1076,33 @@ def dataset_stats(dataset_id: str):
         cid = cls["id"]
         per_class[cls["name"]] = int(np.sum(label == cid))
     return jsonify({"total": total, "unlabelled": unlabelled, "per_class": per_class})
+
+
+@app.get("/api/datasets/<dataset_id>/sync")
+def dataset_sync(dataset_id: str):
+    """Lightweight poll for the frontend: current labels revision (+ who last
+    changed them), whether THIS dataset is the fresh active project, and the
+    MCP server's live status. Missing files degrade to revision 0 / null."""
+    revision, revision_source = 0, None
+    try:
+        rev = json.loads((store.dataset_dir(dataset_id) / "labels_revision.json").read_text(encoding="utf-8"))
+        revision = int(rev.get("revision", 0))
+        revision_source = rev.get("source")
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
+        pass
+    active = False
+    try:
+        ap = json.loads(ACTIVE_PROJECT_FILE.read_text(encoding="utf-8"))
+        active = ap.get("dataset_id") == dataset_id and (time.time() - float(ap.get("ts", 0))) <= 30
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
+        pass
+    mcp = None
+    try:
+        mcp = json.loads(MCP_STATUS_FILE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError, ValueError):
+        pass
+    return jsonify({"labels_revision": revision, "revision_source": revision_source,
+                    "active": active, "mcp": mcp})
 
 
 @app.post("/api/datasets/<dataset_id>/export")

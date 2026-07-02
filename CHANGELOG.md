@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.2.0
+
+- **AI-assisted auto-annotation via MCP** (new). An optional local
+  [Model Context Protocol](https://modelcontextprotocol.io) server lets an AI
+  agent (e.g. Claude Code) help annotate a recording:
+  - **Calibration-first**: it learns your labeling preferences from *your own*
+    labels (object size/duration priors + per-class visual exemplars), then
+    proposes objects as temporal *tracklets* and only labels the ones that match
+    your examples. Validated on labeled data at ~0.99 event-level precision/recall.
+  - **Completion**: fills in the events your manual pass missed around objects
+    you already labeled.
+  - **Safe by construction**: it can only touch the project **currently open in
+    the app**; every label write goes through the app's own **undo/redo** stack
+    and the view **auto-syncs**; a live **MCP status** chip sits in the status bar
+    (click it for the recent-operations log).
+  - **Settings → MCP** to enable/disable it, see install status, and copy a
+    one-click install prompt.
+- Status bar: MCP status on the left, the activity text moved to the right.
+
 ## v0.1.2
 
 - **Projects**: name each project on import — the same recording can be imported

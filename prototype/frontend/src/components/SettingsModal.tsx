@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { BookOpen, Github } from "lucide-react";
 import { useI18n } from "../i18n/I18nContext";
 import { useTheme } from "../theme/ThemeContext";
-import { listCache, deleteDataset, renameDataset, revealDataset, exportDatasetDefault, type CacheEntry } from "../api/client";
+import { listCache, deleteDataset, renameDataset, revealDataset, exportDatasetDefault, getMcpConfig, setMcpEnabled, type CacheEntry, type McpConfig } from "../api/client";
 import { useConfirm } from "./ConfirmDialog";
 import eggMask from "../assets/easter-egg.png";
 
@@ -18,7 +18,7 @@ type Props = {
   gpuName: string;
   onOpenGpuModal: () => void;
   onOpenDataset?: (sourcePath: string, name?: string) => void;
-  initialSection?: "display" | "general" | "cache" | "shortcuts" | "about";
+  initialSection?: "display" | "general" | "cache" | "mcp" | "shortcuts" | "about";
 };
 
 // Human-readable byte size (e.g. 12.3 MB). Binary (1024) units.
@@ -70,7 +70,7 @@ export function SettingsModal({
   const { t, locale, setLocale, locales } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const confirm = useConfirm();
-  const [section, setSection] = useState<"display" | "general" | "cache" | "shortcuts" | "about">("general");
+  const [section, setSection] = useState<"display" | "general" | "cache" | "mcp" | "shortcuts" | "about">("general");
 
   // Cache section state.
   const [cacheEntries, setCacheEntries] = useState<CacheEntry[]>([]);
@@ -79,6 +79,10 @@ export function SettingsModal({
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
   const [renameError, setRenameError] = useState<string | null>(null);
+
+  // MCP section state.
+  const [mcpConfig, setMcpConfig] = useState<McpConfig | null>(null);
+  const [mcpCopied, setMcpCopied] = useState(false);
 
   // Open at the requested section (e.g. File → Project Manager jumps to "cache").
   useEffect(() => {
@@ -108,6 +112,26 @@ export function SettingsModal({
     if (!visible || section !== "cache") return;
     refreshCache();
   }, [visible, section]);
+
+  // Fetch the MCP config when the MCP section becomes visible.
+  useEffect(() => {
+    if (!visible || section !== "mcp") return;
+    getMcpConfig().then(setMcpConfig).catch(() => setMcpConfig(null));
+  }, [visible, section]);
+
+  const handleMcpToggle = (enabled: boolean) => {
+    // Optimistic update; revert on failure.
+    setMcpConfig((cur) => (cur ? { ...cur, enabled } : cur));
+    setMcpEnabled(enabled).catch(() => setMcpConfig((cur) => (cur ? { ...cur, enabled: !enabled } : cur)));
+  };
+
+  const handleMcpCopy = () => {
+    if (!mcpConfig) return;
+    navigator.clipboard.writeText(mcpConfig.install_prompt).then(() => {
+      setMcpCopied(true);
+      setTimeout(() => setMcpCopied(false), 2000);
+    }).catch(() => { /* clipboard best-effort */ });
+  };
 
   if (!visible) return null;
 
@@ -175,6 +199,9 @@ export function SettingsModal({
             </button>
             <button className={`settingsNavItem ${section === "cache" ? "active" : ""}`} onClick={() => setSection("cache")}>
               {t("settings.nav.cache")}
+            </button>
+            <button className={`settingsNavItem ${section === "mcp" ? "active" : ""}`} onClick={() => setSection("mcp")}>
+              {t("settings.nav.mcp")}
             </button>
             <button className={`settingsNavItem ${section === "display" ? "active" : ""}`} onClick={() => setSection("display")}>
               {t("settings.nav.display")}
@@ -350,6 +377,53 @@ export function SettingsModal({
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {section === "mcp" && (
+            <div className="settingsContent">
+              <div className="settingsSectionTitle">{t("settings.mcp.title")}</div>
+
+              <div className="mcpInstallRow">
+                <span className={`mcpInstallMark ${mcpConfig?.installed.mcp_json ? "ok" : "bad"}`}>
+                  {mcpConfig?.installed.mcp_json ? "✓" : "✗"}
+                </span>
+                <span>{t("settings.mcp.installed.json")}</span>
+              </div>
+              <div className="mcpInstallRow">
+                <span className={`mcpInstallMark ${mcpConfig?.installed.mcp_package ? "ok" : "bad"}`}>
+                  {mcpConfig?.installed.mcp_package ? "✓" : "✗"}
+                </span>
+                <span>{t("settings.mcp.installed.pkg")}</span>
+              </div>
+
+              <div className="settingsRow">
+                <label htmlFor="mcpEnabled">{t("settings.mcp.enabled")}</label>
+                <div className="settingsControl">
+                  <input
+                    id="mcpEnabled"
+                    type="checkbox"
+                    checked={!!mcpConfig?.enabled}
+                    disabled={!mcpConfig}
+                    onChange={(e) => handleMcpToggle(e.target.checked)}
+                  />
+                </div>
+              </div>
+              <div className="settingsHint">{t("settings.mcp.enabled.hint")}</div>
+
+              <div className="settingsSectionTitle">{t("settings.mcp.guide")}</div>
+              <div className="settingsHint">{t("settings.mcp.guide.hint")}</div>
+              <textarea
+                className="mcpPromptBox"
+                readOnly
+                rows={7}
+                value={mcpConfig?.install_prompt ?? ""}
+              />
+              <div className="mcpCopyRow">
+                <button className="cacheBtn" onClick={handleMcpCopy} disabled={!mcpConfig}>
+                  {mcpCopied ? t("settings.mcp.copied") : t("settings.mcp.copy")}
+                </button>
+              </div>
             </div>
           )}
 
