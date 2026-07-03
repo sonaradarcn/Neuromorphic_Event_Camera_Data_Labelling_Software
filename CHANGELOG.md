@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.1
+
+- **Internationalisation** — the UI now ships **10 languages**. English is split
+  into **US / UK**, Chinese into **Simplified / Traditional**, and **French,
+  German, Japanese, Korean, Hindi, and Arabic** are added (Arabic renders
+  right-to-left). Languages other than English and Chinese are machine-translated
+  and show a notice to that effect under Settings → Language. Any missing key
+  falls back to English.
+- **GPU display fix** — the status bar and Settings now show the GPU **actually
+  in use**, read live from the render context and refreshed when it changes.
+  Unplugging an external GPU (eGPU) now correctly reflects the fallback to the
+  integrated GPU instead of showing a stale name.
+
 ## v0.2.0
 
 - **AI-assisted auto-annotation via MCP** (new). An optional local

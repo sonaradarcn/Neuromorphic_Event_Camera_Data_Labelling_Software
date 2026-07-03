@@ -92,6 +92,11 @@ type Props = {
   previewRot?: number;          // 0 / 90 / 180 / 270
   previewFlipX?: boolean;
   previewFlipY?: boolean;
+  /** Reports the GPU actually backing the live WebGL context, and again whenever
+   *  the context is lost & restored (e.g. an external GPU is hot-unplugged and
+   *  the browser migrates rendering to the integrated GPU). Lets the UI show the
+   *  real GPU in use rather than the last-selected one. */
+  onGpuInfo?: (name: string) => void;
 };
 
 // Colors are kept as uint8 (normalised) to cut GPU upload to ¼ vs Float32.
@@ -1470,7 +1475,7 @@ function buildAxesLineGeometry(
 export function PointCloudView({
   payload, manifest, chunksMap, visibleChunkIds, viewMode, selectedIds, gpuPreference, theme, labels, meta,
   toolMode, brushRadius, selectThrough, xyRotation = 0, xyFlipY = false, xyFlipX = false, currentFrameUs, frameWindowUs,
-  onPointClick, onSelection, onWandSeed, onBrushRadiusChange, tooltipRef, handleRef, labelPatch,
+  onPointClick, onSelection, onWandSeed, onBrushRadiusChange, tooltipRef, handleRef, labelPatch, onGpuInfo,
   colorMode = "polarity", pointSizeScale = 1, windowStartUs, windowEndUs, onTimeScrub,
   unlabeledColor = "#888888", polarityContrast = 0.5,
   filterXMin = 0, filterXMax = Infinity, filterYMin = 0, filterYMax = Infinity, filterPolarity = "all",
@@ -2563,6 +2568,24 @@ export function PointCloudView({
     renderer.domElement.className = "pointCanvas";
     mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
+
+    // Report the GPU actually backing this live context (ground truth for the
+    // status bar / settings). Re-report on context restore: when an external GPU
+    // is hot-unplugged the browser loses this context and restores it on the
+    // integrated GPU, so the real renderer changes underneath us and the UI must
+    // follow. (Three.js preventDefaults the loss, so `webglcontextrestored` fires.)
+    const reportActiveGpu = () => {
+      try {
+        const gl = renderer.getContext();
+        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+        const name = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        if (name) onGpuInfo?.(String(name));
+      } catch { /* context may be briefly unavailable mid-restore */ }
+    };
+    reportActiveGpu();
+    const canvasEl = renderer.domElement;
+    const onCtxRestored = () => reportActiveGpu();
+    canvasEl.addEventListener("webglcontextrestored", onCtxRestored);
 
     const scene = new THREE.Scene();
     sceneRef.current = scene;
@@ -3657,6 +3680,7 @@ export function PointCloudView({
       sceneRef.current = null;
       glowMat.dispose();
       glowTexture.dispose();
+      canvasEl.removeEventListener("webglcontextrestored", onCtxRestored);
       rendererRef.current = null;
       renderer.dispose();
       mount.replaceChildren();

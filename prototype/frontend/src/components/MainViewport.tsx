@@ -29,6 +29,7 @@ type Props = {
   polarity: string;
   filterPreview: FilterPreview | null;
   gpuPreference: "high-performance" | "low-power" | "default";
+  onGpuInfo?: (name: string) => void;
   labels: LabelClass[];
   meta?: DatasetMeta;
   datasetId: string;
@@ -72,7 +73,7 @@ type Props = {
 };
 
 export function MainViewport({
-  payload, manifest, chunksMap, visibleChunkIds, viewMode, selectedIds, labelPatch, colorMode, pointSizeScale, unlabeledColor, polarityContrast, xMin, xMax, yMin, yMax, polarity, filterPreview, gpuPreference, labels, meta, datasetId, progress, assignSingle,
+  payload, manifest, chunksMap, visibleChunkIds, viewMode, selectedIds, labelPatch, colorMode, pointSizeScale, unlabeledColor, polarityContrast, xMin, xMax, yMin, yMax, polarity, filterPreview, gpuPreference, onGpuInfo, labels, meta, datasetId, progress, assignSingle,
   toolMode, brushRadius, selectThrough, xyRotation, xyFlipY, xyFlipX, addToSelection, removeFromSelection, setSelectedIds, setBrushRadius,
   selectComponent,
   currentFrameUs, startUs, endUs, playing, playbackSpeed, frameWindowUs,
@@ -234,7 +235,7 @@ export function MainViewport({
         filterPreview={filterPreview}
         windowStartUs={startUs}
         windowEndUs={endUs}
-        gpuPreference={gpuPreference} theme={theme} labels={labels}
+        gpuPreference={gpuPreference} onGpuInfo={onGpuInfo} theme={theme} labels={labels}
         onPointClick={handlePointClick} tooltipRef={tooltipRef}
         handleRef={cloudHandleRef}
         toolMode={toolMode} brushRadius={brushRadius} selectThrough={selectThrough}

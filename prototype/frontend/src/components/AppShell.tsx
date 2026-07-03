@@ -163,7 +163,7 @@ type Props = {
 };
 
 export function AppShell(props: Props) {
-  const { preference: gpuPreference, gpuName, showModal: showGpuModal, options: gpuOptions, select: selectGpu, openModal: openGpuModal } = useGpuPreference();
+  const { preference: gpuPreference, gpuName, showModal: showGpuModal, options: gpuOptions, select: selectGpu, openModal: openGpuModal, reportActualGpu } = useGpuPreference();
   const { t } = useI18n();
   // Collapsible side panels (persisted).
   const [leftCollapsed, setLeftCollapsed] = useState(() => localStorage.getItem("ui.leftCollapsed") === "1");
@@ -277,6 +277,7 @@ export function AppShell(props: Props) {
           polarity={props.polarity}
           filterPreview={props.filterPreview}
           gpuPreference={gpuPreference}
+          onGpuInfo={reportActualGpu}
           labels={props.labels}
           meta={props.meta ?? undefined}
           datasetId={props.datasetId}

@@ -61,6 +61,39 @@ export function useGpuPreference() {
     detectGpus().then(setOptions);
   }, []);
 
+  // The name shown in the status bar / settings must reflect the GPU ACTUALLY in
+  // use, not the one last selected. On laptops with an external GPU the active
+  // adapter changes at runtime (eGPU plugged/unplugged), so the name is kept live.
+  // This is the authoritative sink: it is driven by the real render context
+  // (PointCloudView.onGpuInfo) and by the fallback probe below.
+  const reportActualGpu = useCallback((name: string) => {
+    const clean = (name || "").trim();
+    if (!clean) return;
+    setGpuName((prev) => (clean !== prev ? clean : prev));
+    localStorage.setItem(STORAGE_NAME_KEY, clean);
+  }, []);
+
+  // Fallback / bootstrap: probe the adapter the browser gives us for the current
+  // preference. Runs on mount, on preference change, and whenever the app regains
+  // focus / visibility — this catches an eGPU being unplugged while the app was
+  // backgrounded (a fresh probe then returns the integrated GPU), and provides a
+  // name before any 3D view has mounted.
+  useEffect(() => {
+    const probe = () => {
+      const info = probeWebGLRenderer(preference);
+      if (info?.renderer) reportActualGpu(info.renderer);
+    };
+    probe();
+    const onFocus = () => probe();
+    const onVisible = () => { if (document.visibilityState === "visible") probe(); };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [preference, reportActualGpu]);
+
   const select = useCallback((opt: GpuOption) => {
     localStorage.setItem(STORAGE_KEY, opt.preference);
     localStorage.setItem(STORAGE_NAME_KEY, opt.name);
@@ -69,7 +102,18 @@ export function useGpuPreference() {
     setShowModal(false);
   }, []);
 
-  const openModal = useCallback(() => setShowModal(true), []);
+  // Re-detect available GPUs each time the picker opens, so the list reflects a
+  // GPU that was just plugged in or removed.
+  const openModal = useCallback(() => { detectGpus().then(setOptions); setShowModal(true); }, []);
 
-  return { preference, gpuName, showModal, options, select, openModal, closeModal: useCallback(() => { if (localStorage.getItem(STORAGE_KEY)) setShowModal(false); }, []) };
+  return {
+    preference,
+    gpuName,
+    showModal,
+    options,
+    select,
+    openModal,
+    reportActualGpu,
+    closeModal: useCallback(() => { if (localStorage.getItem(STORAGE_KEY)) setShowModal(false); }, []),
+  };
 }

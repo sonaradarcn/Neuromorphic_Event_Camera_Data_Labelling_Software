@@ -248,6 +248,7 @@
   "settings.mcp.guide.hint": "把下面的提示词粘贴给 Claude Code,它会自动完成安装与注册。",
   "settings.mcp.copy": "复制",
   "settings.mcp.copied": "已复制",
+  "settings.language.aiNotice": "本翻译由生成式 AI 模型生成，可能存在不准确之处。",
   "settings.unlabeledColor": "未标注点颜色",
   "settings.contrast": "ON/OFF 对比度",
   "settings.contrast.hint": "ON 更亮、OFF 更暗,用来区分极性",

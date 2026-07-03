@@ -271,6 +271,9 @@ export function SettingsModal({
                       <option key={l.code} value={l.code}>{l.name}</option>
                     ))}
                   </select>
+                  {locales.find((l) => l.code === locale)?.machineTranslated && (
+                    <div className="settingsAiNotice">⚠ {t("settings.language.aiNotice")}</div>
+                  )}
                 </div>
               </div>
 
