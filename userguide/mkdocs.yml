@@ -1,0 +1,93 @@
+site_name: Event Label Studio — User Guide
+site_description: Step-by-step user guide for Event Label Studio, the per-event labelling tool for event-camera recordings.
+site_url: https://sonaradarcn.github.io/Event-Label-Studio/
+repo_url: https://github.com/sonaradarcn/Event-Label-Studio
+repo_name: Event-Label-Studio
+edit_uri: ""
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - pymdownx.highlight
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - assets/extra.css
+
+plugins:
+  - search
+  - glightbox
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Requirements & installation: getting-started/installation.md
+      - Launching the app: getting-started/launching.md
+      - "Quick start: your first labels": getting-started/quick-start.md
+      - The interface at a glance: getting-started/interface.md
+  - Viewing data:
+      - Importing a recording: viewing/importing.md
+      - 3D and XY views: viewing/views.md
+      - Colours, point size & panels: viewing/display.md
+      - Moving through time: viewing/time.md
+  - Labelling:
+      - Selection tools: labelling/selection.md
+      - The magic wand: labelling/wand.md
+      - Managing labels: labelling/labels.md
+      - Ranges & filters: labelling/filters.md
+      - Propagation tracking: labelling/tracking.md
+  - AI assistance:
+      - What the AI mode does: ai/overview.md
+      - Setting it up: ai/setup.md
+      - Running an AI labelling session: ai/using.md
+      - When to use it (and when not to): ai/when-to-use.md
+  - Projects & output:
+      - The Project Manager: projects/manager.md
+      - Exporting labels & data: projects/export.md
+      - Video, screenshot & print: projects/media.md
+  - Settings:
+      - Settings reference: settings/reference.md
+  - Reference:
+      - Keyboard shortcuts: reference/shortcuts.md
+      - Troubleshooting: reference/troubleshooting.md
+      - FAQ: reference/faq.md

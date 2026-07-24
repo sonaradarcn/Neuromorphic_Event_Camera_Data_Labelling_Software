@@ -4,6 +4,8 @@
 
 <p align="center">An interactive labelling tool for event-camera (neuromorphic) point-cloud data.</p>
 
+<p align="center"><strong>📖 <a href="https://sonaradarcn.github.io/Event-Label-Studio/">Read the User Guide</a></strong> — a step-by-step guide with screenshots for every feature.</p>
+
 <p align="center">
 	<a href="#"><img src="https://img.shields.io/badge/version-v0.1.1-blue.svg"></a>
 	<a href="#"><img src="https://img.shields.io/badge/python-3.10-3776AB.svg?logo=python&logoColor=white"></a>
