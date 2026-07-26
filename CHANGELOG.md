@@ -1,5 +1,25 @@
 # Changelog
 
+## v1.0.0
+
+First stable release. The tool is complete for its intended workflow: load an event
+recording, label it per event by hand or with the acceleration tools, and export the
+result for training.
+
+- **Project layout** — the whole application now lives in a single `app/` folder: front
+  end, back end, conda environment and launchers together. This replaces the earlier
+  `prototype/` folder, whose name is retired; the launchers, the MCP configuration, the
+  README and the user guide were all updated to match.
+- **A launcher per platform** — `app/run-windows.bat`, `app/run-macos.command` and
+  `app/run-linux.sh`. Each resolves the project's conda environment, frees a stale
+  back-end port, installs front-end dependencies on first run, opens the browser, and
+  stops the back end when the dev server exits or the window is closed. The shell
+  scripts ship executable with pinned line endings, so they run straight after a clone.
+- **User guide** — a full step-by-step guide with screenshots is published at
+  <https://sonaradarcn.github.io/Event-Label-Studio/>, available in **10 languages**
+  (the same set as the interface, with a machine-translation notice on the
+  AI-translated ones). **Settings → About → Documentation** now opens it.
+
 ## v0.2.1
 
 - **Internationalisation** — the UI now ships **10 languages**. English is split

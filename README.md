@@ -5,7 +5,7 @@
 <p align="center">An interactive labelling tool for event-camera (neuromorphic) point-cloud data.</p>
 
 <p align="center">
-	<a href="#"><img src="https://img.shields.io/badge/version-v0.1.1-blue.svg"></a>
+	<a href="#"><img src="https://img.shields.io/badge/version-v1.0.0-blue.svg"></a>
 	<a href="#"><img src="https://img.shields.io/badge/python-3.10-3776AB.svg?logo=python&logoColor=white"></a>
 	<a href="#"><img src="https://img.shields.io/badge/React-19-61DAFB.svg?logo=react&logoColor=white"></a>
 	<a href="#"><img src="https://img.shields.io/badge/Three.js-0.182-000000.svg?logo=three.js&logoColor=white"></a>
