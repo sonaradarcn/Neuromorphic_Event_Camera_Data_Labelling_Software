@@ -4,13 +4,13 @@
 
 ## 简便方法（Windows）
 
-在主项目文件夹中双击 **`run.bat`**，或从终端运行它：
+在主项目文件夹中双击 **`app\run.bat`**，或从终端运行它：
 
 ```bat
-run.bat
+app\run.bat
 ```
 
-这会同时启动应用的两个部分（后端和浏览器部分），然后自动在 **http://127.0.0.1:5173** 打开你的浏览器。`run.bat` 会为你找到正确的 Python 环境。
+这会同时启动应用的两个部分（后端和浏览器部分），然后自动在 **http://127.0.0.1:5173** 打开你的浏览器。`app\run.bat` 会为你找到正确的 Python 环境。
 
 工作时请保持那个黑色终端窗口开着——关闭它会停止应用。
 
@@ -21,7 +21,7 @@ run.bat
 **终端 1 — 后端：**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -30,7 +30,7 @@ python app.py
 **终端 2 — 浏览器部分：**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

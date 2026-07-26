@@ -38,7 +38,7 @@ cd Event-Label-Studio
 प्रोजेक्ट फ़ोल्डर के भीतर से चलाएँ:
 
 ```bash
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 ```
 
@@ -50,7 +50,7 @@ conda activate eventcamera-blender
 ## चरण 3 — ब्राउज़र वाला हिस्सा इंस्टॉल करें
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm install
 cd ../..
 ```

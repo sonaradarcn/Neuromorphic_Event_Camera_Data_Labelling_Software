@@ -1,6 +1,6 @@
 """Phase-0 CLI: prove the backend auto-labels WITHOUT Claude Code.
 
-Run from prototype/backend:
+Run from app/backend:
 
     python -m auto_label.cli profile    --dataset stars_0 [--sample N]
     python -m auto_label.cli auto-label --dataset stars_0 [--strategy S] \\

@@ -8,14 +8,14 @@
 
 ## 쉬운 방법 (Windows)
 
-메인 프로젝트 폴더에서 **`run.bat`**을 더블클릭하거나 터미널에서 실행합니다:
+메인 프로젝트 폴더에서 **`app\run.bat`**을 더블클릭하거나 터미널에서 실행합니다:
 
 ```bat
-run.bat
+app\run.bat
 ```
 
 이 명령은 앱의 두 부분(백엔드와 브라우저 부분)을 모두 시작한 다음, 브라우저를
-**http://127.0.0.1:5173**에서 자동으로 엽니다. `run.bat`은 올바른 Python 환경을
+**http://127.0.0.1:5173**에서 자동으로 엽니다. `app\run.bat`은 올바른 Python 환경을
 알아서 찾아줍니다.
 
 작업하는 동안 검은색 터미널 창은 열어 두세요 — 닫으면 앱이 중지됩니다.
@@ -28,7 +28,7 @@ Windows를 사용하지 않거나 각 부분을 직접 시작하고 싶다면 �
 **터미널 1 — 백엔드:**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -37,7 +37,7 @@ python app.py
 **터미널 2 — 브라우저 부분:**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

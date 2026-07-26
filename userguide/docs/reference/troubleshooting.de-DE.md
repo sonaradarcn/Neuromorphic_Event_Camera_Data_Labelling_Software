@@ -7,18 +7,18 @@ Häufige Probleme und wie man sie behebt.
 
 ## Die App öffnet sich nicht im Browser
 
-- Prüfen Sie, dass **beide** Teile laufen. Mit `run.bat` geschieht dies automatisch; wenn Sie
+- Prüfen Sie, dass **beide** Teile laufen. Mit `app\run.bat` geschieht dies automatisch; wenn Sie
   manuell starten, müssen das Backend (`python app.py`) **und** der Browser-Teil
   (`npm run dev`) gleichzeitig laufen.
 - Öffnen Sie **http://127.0.0.1:5173** (nicht 5050). Port 5050 ist das Backend und ist nicht
   dafür gedacht, direkt betrachtet zu werden.
-- Wenn das Terminal, das `run.bat` ausführt, geschlossen wurde, stoppt die App. Starten Sie es
+- Wenn das Terminal, das `app\run.bat` ausführt, geschlossen wurde, stoppt die App. Starten Sie es
   erneut.
 
 ## Nichts passiert, wenn ich eine Einstellung auf der Serverseite ändere
 
 Das Backend lädt sich **nicht** automatisch neu. Wenn Sie Backend-Code oder -Konfiguration
-geändert haben, stoppen und starten Sie es neu (`run.bat` schließen und erneut ausführen oder
+geändert haben, stoppen und starten Sie es neu (`app\run.bat` schließen und erneut ausführen oder
 `python app.py` neu starten). Der Browser-Teil hingegen aktualisiert sich von selbst.
 
 ## Eine große Aufnahme öffnet sich sehr langsam

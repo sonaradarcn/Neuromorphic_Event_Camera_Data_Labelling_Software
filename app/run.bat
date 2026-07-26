@@ -3,8 +3,8 @@ setlocal
 title Event Label Studio
 cd /d "%~dp0"
 
-set "BACKEND_APP=prototype\backend\app.py"
-set "FRONTEND_DIR=prototype\frontend"
+set "BACKEND_APP=backend\app.py"
+set "FRONTEND_DIR=frontend"
 
 rem ---- Python interpreter -------------------------------------------------
 rem Resolution order: user-set %PYTHON_EXE%  ->  the project's conda env

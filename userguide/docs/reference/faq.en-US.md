@@ -71,7 +71,7 @@ would rather stop than guess. Label those recordings by hand. See
 ## Do I have to restart after changing something?
 
 Only for **back-end** changes — the Flask back end does not reload on its own, so
-restart it (close and re-run `run.bat`, or restart `python app.py`). The browser part
+restart it (close and re-run `app\run.bat`, or restart `python app.py`). The browser part
 refreshes by itself.
 
 ## What does the ++ctrl+s++ shortcut do?

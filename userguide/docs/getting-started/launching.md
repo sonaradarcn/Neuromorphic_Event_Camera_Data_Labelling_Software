@@ -5,14 +5,14 @@ you want to use it.
 
 ## The easy way (Windows)
 
-Double-click **`run.bat`** in the main project folder, or run it from a terminal:
+Double-click **`app\run.bat`** in the main project folder, or run it from a terminal:
 
 ```bat
-run.bat
+app\run.bat
 ```
 
 This starts both halves of the app (the back end and the browser part) and then opens
-your browser at **http://127.0.0.1:5173** automatically. `run.bat` finds the correct
+your browser at **http://127.0.0.1:5173** automatically. `app\run.bat` finds the correct
 Python environment for you.
 
 Leave the black terminal window open while you work — closing it stops the app.
@@ -25,7 +25,7 @@ terminals.
 **Terminal 1 — the back end:**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -34,7 +34,7 @@ Wait until it says it is running on `127.0.0.1:5050`.
 **Terminal 2 — the browser part:**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

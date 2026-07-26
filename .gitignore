@@ -11,8 +11,8 @@ dist/
 .vite/
 
 # App runtime data (generated at runtime, not source)
-prototype/cache/
-prototype/output/
+app/cache/
+app/output/
 app_prefs.json
 *.log
 devlog.jsonl
@@ -27,9 +27,9 @@ Thumbs.db
 *.zip
 
 # MCP runtime/state (generated at runtime, not source)
-prototype/backend/sessions/
-prototype/backend/autolabel_v2/results/
-prototype/backend/active_project.json
-prototype/backend/mcp_config.json
-prototype/backend/mcp_status.json
-prototype/backend/mcp_oplog.jsonl
+app/backend/sessions/
+app/backend/autolabel_v2/results/
+app/backend/active_project.json
+app/backend/mcp_config.json
+app/backend/mcp_status.json
+app/backend/mcp_oplog.jsonl

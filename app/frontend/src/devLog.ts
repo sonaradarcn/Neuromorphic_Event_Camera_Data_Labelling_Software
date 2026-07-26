@@ -1,6 +1,6 @@
 // Browser-side telemetry: hooks console, window errors, unhandled rejections
 // and periodic memory snapshots. Posts batches to /api/devlog so the dev can
-// `tail -f prototype/cache/devlog.jsonl` and watch what the page is doing in
+// `tail -f app/cache/devlog.jsonl` and watch what the page is doing in
 // real time. Lightweight: ~200 LOC, no extra deps.
 
 type LogEntry = {

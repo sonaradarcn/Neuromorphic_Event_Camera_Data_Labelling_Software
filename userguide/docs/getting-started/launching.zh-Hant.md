@@ -8,14 +8,14 @@
 
 ## 簡單方式（Windows）
 
-在主專案資料夾中雙擊 **`run.bat`**，或從終端機執行它：
+在主專案資料夾中雙擊 **`app\run.bat`**，或從終端機執行它：
 
 ```bat
-run.bat
+app\run.bat
 ```
 
 這會同時啟動應用程式的兩個部分（後端與瀏覽器部分），然後自動
-在 **http://127.0.0.1:5173** 開啟你的瀏覽器。`run.bat` 會替你找到正確的
+在 **http://127.0.0.1:5173** 開啟你的瀏覽器。`app\run.bat` 會替你找到正確的
 Python 環境。
 
 工作時請讓那個黑色的終端機視窗保持開啟——關閉它會停止應用程式。
@@ -28,7 +28,7 @@ Python 環境。
 **終端機 1 — 後端：**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -37,7 +37,7 @@ python app.py
 **終端機 2 — 瀏覽器部分：**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

@@ -78,7 +78,7 @@ main. Voir [Quand l'utiliser (et quand ne pas l'utiliser)](../ai/when-to-use.md)
 ## Dois-je redémarrer après avoir modifié quelque chose ?
 
 Uniquement pour les modifications du **back end** — le back end Flask ne se recharge pas de
-lui-même, alors redémarrez-le (fermez et relancez `run.bat`, ou redémarrez `python app.py`).
+lui-même, alors redémarrez-le (fermez et relancez `app\run.bat`, ou redémarrez `python app.py`).
 La partie navigateur se rafraîchit d'elle-même.
 
 ## Que fait le raccourci ++ctrl+s++ ?

@@ -21,7 +21,7 @@ import numpy as np
 
 from binary_api import iter_pack_arrays, pack_arrays  # noqa: F401
 from cache_store import CacheStore
-from config import CACHE_DIR, DEFAULT_SAMPLE, OUTPUT_DIR, PROTOTYPE_ROOT, RECORDINGS_DIR, ROOT
+from config import APP_ROOT, CACHE_DIR, DEFAULT_SAMPLE, OUTPUT_DIR, RECORDINGS_DIR, ROOT
 from export import colors_for, export_outputs
 from labels import LabelManager
 from sampling import coordinate_positions, filter_indices, time_stratified_indices
@@ -86,7 +86,7 @@ def bump_labels_revision(dataset_id: str, source: str) -> int:
 # Vite — Flask serves the built SPA from frontend/dist so the
 # whole UI + API live on one origin. /api/* keeps its own (more specific) rules;
 # this catch-all only returns static assets or the SPA index fallback.
-FRONTEND_DIST = PROTOTYPE_ROOT / "frontend" / "dist"
+FRONTEND_DIST = APP_ROOT / "frontend" / "dist"
 
 # Windows maps .js -> text/plain in the registry, which Python's mimetypes picks
 # up; the browser then refuses to run the ES-module bundle (strict MIME) and the
@@ -122,7 +122,7 @@ def _serve_spa(path: str):
 # backend is the one thing every client shares, so we persist those prefs here
 # as a simple JSON key→value bag. The frontend seeds localStorage from this on
 # boot and mirrors writes back, so config is the same wherever it's opened.
-PREFS_FILE = PROTOTYPE_ROOT / "app_prefs.json"
+PREFS_FILE = APP_ROOT / "app_prefs.json"
 _prefs_lock = threading.Lock()
 
 
@@ -221,7 +221,7 @@ def get_mcp_config():
     # Build the .mcp.json line without f-string interpolation so its literal
     # braces are never treated as format fields.
     json_line = ('{"mcpServers": {"event_label_studio": {"command": "' + PY
-                 + '", "args": ["-m", "mcp_server.server"], "cwd": "prototype/backend"}}}')
+                 + '", "args": ["-m", "mcp_server.server"], "cwd": "app/backend"}}}')
     install_prompt = (
         "Please install and register the Event Label Studio MCP server (for AI-assisted event point-cloud annotation):\n"
         f'1. Make sure the mcp package is installed in this Python environment; if not, run: {PY} -m pip install "mcp[cli]"\n'

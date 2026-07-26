@@ -39,7 +39,7 @@ den entstandenen Ordner in einem Terminal.
 Führen Sie im Projektordner aus:
 
 ```bash
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 ```
 
@@ -51,7 +51,7 @@ Umgebung um, die nun **eventcamera-blender** heißt.
 ## Schritt 3 — Den Browser-Teil installieren
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm install
 cd ../..
 ```

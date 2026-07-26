@@ -56,7 +56,7 @@ This tool addresses that gap with a complete workflow — **load, visualise, fil
 
 ## Requirements
 
-* Python 3.10 (recommended: create the conda env `eventcamera-blender` from `environment.yml`)
+* Python 3.10 (recommended: create the conda env `eventcamera-blender` from `app/environment.yml`)
 * Node.js ≥ 18 (with npm)
 
 ## Quick Start
@@ -66,14 +66,14 @@ This tool addresses that gap with a complete workflow — **load, visualise, fil
 git clone https://github.com/sonaradarcn/Event-Label-Studio.git && cd Event-Label-Studio
 
 # 2. Create and activate the backend environment
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 
 # 3. Start the backend (defaults to http://127.0.0.1:5050)
-python prototype/backend/app.py
+python app/backend/app.py
 
 # 4. Start the frontend (dev mode, defaults to http://127.0.0.1:5173)
-cd prototype/frontend
+cd app/frontend
 npm install
 npm run dev
 ```
@@ -81,27 +81,29 @@ npm run dev
 **Production / single-window** — build the frontend first and the backend will serve the static page:
 
 ```bash
-cd prototype/frontend && npm run build      # outputs to dist/
-python prototype/backend/app.py             # open http://127.0.0.1:5050
+cd app/frontend && npm run build      # outputs to dist/
+python app/backend/app.py             # open http://127.0.0.1:5050
 ```
 
-**Windows one-click** — from the repo root, run `run.bat` (browser mode).
+**Windows one-click** — run `app\run.bat` (browser mode).
 
 ## Project Structure
 
 ```
 Event-Label-Studio/
-├─ prototype/
+├─ app/                        # the application (everything needed to run it)
 │  ├─ frontend/                # React + Three.js frontend
 │  │  └─ src/{components, pointcloud, hooks, api, i18n}
-│  └─ backend/                 # Flask backend
-│     ├─ app.py                # REST API + static hosting (port 5050)
-│     ├─ cache_store.py        # decode cache / LOD / chunking
-│     ├─ labels.py             # label read/write / undo-redo
-│     ├─ tracks.py             # semi-automatic propagation tracking
-│     └─ video_render.py       # video / single-frame rendering
-├─ environment.yml             # conda environment definition
-├─ run.bat                     # Windows one-click launcher
+│  ├─ backend/                 # Flask backend
+│  │  ├─ app.py                # REST API + static hosting (port 5050)
+│  │  ├─ cache_store.py        # decode cache / LOD / chunking
+│  │  ├─ labels.py             # label read/write / undo-redo
+│  │  ├─ tracks.py             # semi-automatic propagation tracking
+│  │  ├─ video_render.py       # video / single-frame rendering
+│  │  └─ mcp_server/           # MCP server for AI-assisted labelling
+│  ├─ environment.yml          # conda environment definition
+│  └─ run.bat                  # Windows one-click launcher
+├─ userguide/                  # user guide (Material for MkDocs, 10 languages)
 └─ README.md
 ```
 

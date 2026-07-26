@@ -4,10 +4,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTOTYPE_ROOT = ROOT / "prototype"
+APP_ROOT = ROOT / "app"
 RECORDINGS_DIR = ROOT / "event_camera_get_started" / "recordings"
-CACHE_DIR = PROTOTYPE_ROOT / "cache"
-OUTPUT_DIR = PROTOTYPE_ROOT / "output"
+CACHE_DIR = APP_ROOT / "cache"
+OUTPUT_DIR = APP_ROOT / "output"
 
 DEFAULT_LABELS = [
     {"id": 0, "name": "target", "color": "#ff6430"},

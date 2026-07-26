@@ -8,15 +8,15 @@ wenn Sie sie verwenden möchten.
 
 ## Der einfache Weg (Windows)
 
-Doppelklicken Sie auf **`run.bat`** im Hauptprojektordner oder führen Sie es von einem
+Doppelklicken Sie auf **`app\run.bat`** im Hauptprojektordner oder führen Sie es von einem
 Terminal aus:
 
 ```bat
-run.bat
+app\run.bat
 ```
 
 Dies startet beide Hälften der App (das Back-End und den Browser-Teil) und öffnet dann
-automatisch Ihren Browser unter **http://127.0.0.1:5173**. `run.bat` findet die richtige
+automatisch Ihren Browser unter **http://127.0.0.1:5173**. `app\run.bat` findet die richtige
 Python-Umgebung für Sie.
 
 Lassen Sie das schwarze Terminalfenster während der Arbeit geöffnet — beim Schließen wird
@@ -30,7 +30,7 @@ Wenn Sie nicht unter Windows arbeiten oder es vorziehen, die Teile selbst zu sta
 **Terminal 1 — das Back-End:**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -39,7 +39,7 @@ Warten Sie, bis angezeigt wird, dass es unter `127.0.0.1:5050` läuft.
 **Terminal 2 — der Browser-Teil:**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

@@ -38,7 +38,7 @@ cd Event-Label-Studio
 من داخل مجلّد المشروع، شغّل:
 
 ```bash
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 ```
 
@@ -50,7 +50,7 @@ conda activate eventcamera-blender
 ## الخطوة 3 — تثبيت جزء المتصفّح
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm install
 cd ../..
 ```

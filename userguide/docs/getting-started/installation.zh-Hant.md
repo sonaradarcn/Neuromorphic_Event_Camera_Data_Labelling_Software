@@ -38,7 +38,7 @@ cd Event-Label-Studio
 在專案資料夾內執行：
 
 ```bash
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 ```
 
@@ -50,7 +50,7 @@ conda activate eventcamera-blender
 ## 步驟 3 — 安裝瀏覽器部分
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm install
 cd ../..
 ```

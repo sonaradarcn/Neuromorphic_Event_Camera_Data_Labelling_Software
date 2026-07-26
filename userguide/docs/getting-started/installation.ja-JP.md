@@ -34,7 +34,7 @@ cd Event-Label-Studio
 プロジェクトフォルダー内で、次を実行します:
 
 ```bash
-conda env create -f environment.yml
+conda env create -f app/environment.yml
 conda activate eventcamera-blender
 ```
 
@@ -43,7 +43,7 @@ conda activate eventcamera-blender
 ## 手順 3 — ブラウザ部分をインストールする
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm install
 cd ../..
 ```

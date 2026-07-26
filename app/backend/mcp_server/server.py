@@ -6,7 +6,7 @@ tool returns a COMPACT summary or a local resource handle — never raw event
 arrays (design doc §9). State lives in a backend session (auto_label session);
 nothing here ever writes the dataset's real labels.npy.
 
-Run (from prototype/backend):
+Run (from app/backend):
     python -m mcp_server.server
 Registered with Claude Code via .mcp.json (see repo root).
 """
@@ -40,7 +40,7 @@ _store = CacheStore()
 _SESSIONS: dict[str, Session] = {}   # in-memory cache; disk is the source of truth
 _ARRAYS_CACHE: dict[str, dict] = {}  # dataset_id -> arrays (avoid reloading 16M events per call)
 
-# Coordination files shared with the Flask app (prototype/backend/*.json).
+# Coordination files shared with the Flask app (app/backend/*.json).
 _ACTIVE_PROJECT_FILE = _BACKEND / "active_project.json"
 _MCP_STATUS_FILE = _BACKEND / "mcp_status.json"
 _MCP_CONFIG_FILE = _BACKEND / "mcp_config.json"

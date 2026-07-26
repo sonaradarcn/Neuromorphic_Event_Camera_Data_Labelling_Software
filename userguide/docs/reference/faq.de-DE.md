@@ -76,7 +76,7 @@ Siehe [Wann man es verwendet (und wann nicht)](../ai/when-to-use.md).
 ## Muss ich nach einer Änderung neu starten?
 
 Nur bei **Backend**-Änderungen — das Flask-Backend lädt sich nicht von selbst neu, starten Sie
-es also neu (`run.bat` schließen und erneut ausführen oder `python app.py` neu starten). Der
+es also neu (`app\run.bat` schließen und erneut ausführen oder `python app.py` neu starten). Der
 Browser-Teil aktualisiert sich von selbst.
 
 ## Was macht das Tastenkürzel ++ctrl+s++?

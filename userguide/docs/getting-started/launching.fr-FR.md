@@ -8,15 +8,15 @@ vous souhaitez l'utiliser.
 
 ## La méthode facile (Windows)
 
-Double-cliquez sur **`run.bat`** dans le dossier principal du projet, ou exécutez-le depuis
+Double-cliquez sur **`app\run.bat`** dans le dossier principal du projet, ou exécutez-le depuis
 un terminal :
 
 ```bat
-run.bat
+app\run.bat
 ```
 
 Ceci démarre les deux moitiés de l'application (le back end et la partie navigateur) puis
-ouvre automatiquement votre navigateur à l'adresse **http://127.0.0.1:5173**. `run.bat`
+ouvre automatiquement votre navigateur à l'adresse **http://127.0.0.1:5173**. `app\run.bat`
 trouve pour vous le bon environnement Python.
 
 Laissez la fenêtre de terminal noire ouverte pendant que vous travaillez — la fermer arrête
@@ -30,7 +30,7 @@ Si vous n'êtes pas sous Windows, ou si vous préférez démarrer les parties vo
 **Terminal 1 — le back end :**
 
 ```bash
-cd prototype/backend
+cd app/backend
 python app.py
 ```
 
@@ -39,7 +39,7 @@ Attendez qu'il indique qu'il fonctionne sur `127.0.0.1:5050`.
 **Terminal 2 — la partie navigateur :**
 
 ```bash
-cd prototype/frontend
+cd app/frontend
 npm run dev
 ```
 

@@ -2,7 +2,7 @@
 
 A :class:`Session` owns the per-run label array, the operation log, and the
 accepted/review/rejected buckets. It is the ONLY place labels are written, and
-it writes them to a SESSION-SCOPED array under ``prototype/backend/sessions/``
+it writes them to a SESSION-SCOPED array under ``app/backend/sessions/``
 -- never to ``cache/<dataset>/labels.npy`` (that is the user's own data).
 
 Persistence (``save``/``load``) lets a separate process (e.g. the MCP server
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-# prototype/backend/sessions  (this file lives in prototype/backend/auto_label/)
+# app/backend/sessions  (this file lives in app/backend/auto_label/)
 SESSIONS_DIR = Path(__file__).resolve().parents[1] / "sessions"
 
 # In-memory registry so a single process can look up live sessions cheaply.
@@ -284,7 +284,7 @@ def _resolve_thresholds(thresholds: dict | None) -> dict:
 if __name__ == "__main__":
     import sys
 
-    # Make 'cache_store' importable when run from prototype/backend.
+    # Make 'cache_store' importable when run from app/backend.
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from cache_store import CacheStore
 

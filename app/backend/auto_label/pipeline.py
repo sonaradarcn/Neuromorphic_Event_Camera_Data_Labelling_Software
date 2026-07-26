@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 # Time-stratified subsampler lives in the backend root (already a dependency of
-# cache_store); importable when running from prototype/backend.
+# cache_store); importable when running from app/backend.
 try:
     from sampling import time_stratified_indices
 except Exception:  # pragma: no cover - fallback for odd path setups
