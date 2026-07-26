@@ -228,7 +228,7 @@ def get_mcp_config():
         f"2. Write the following into {ROOTDIR}\\.mcp.json (or merge it into an existing mcpServers block):\n"
         f"{json_line}\n"
         "3. Restart Claude Code and approve the event_label_studio server when prompted.\n"
-        "4. Run `claude mcp list` to verify the connection; then start ELS (run.bat) and open a project in the frontend so Claude Code can annotate it."
+        "4. Run `claude mcp list` to verify the connection; then start ELS with the launcher for your platform in `app/` (run-windows.bat, run-macos.command or run-linux.sh) and open a project in the frontend so Claude Code can annotate it."
     )
     return jsonify({
         "enabled": _mcp_enabled(),

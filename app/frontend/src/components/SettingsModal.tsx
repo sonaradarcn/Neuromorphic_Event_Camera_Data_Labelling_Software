@@ -7,6 +7,7 @@ import { useConfirm } from "./ConfirmDialog";
 import eggMask from "../assets/easter-egg.png";
 
 const GITHUB_URL = "https://github.com/sonaradarcn/Event-Label-Studio";
+const DOCS_URL = "https://sonaradarcn.github.io/Event-Label-Studio/";
 
 type Props = {
   visible: boolean;
@@ -467,7 +468,7 @@ export function SettingsModal({
 
                 {/* Quick links */}
                 <div className="aboutCards">
-                  <a className="aboutCard" href={`${GITHUB_URL}#readme`} target="_blank" rel="noreferrer">
+                  <a className="aboutCard" href={DOCS_URL} target="_blank" rel="noreferrer">
                     <span className="aboutCardIcon docs"><BookOpen size={20} /></span>
                     <div className="aboutCardTitle">{t("settings.about.docs.title")}</div>
                     <div className="aboutCardDesc">{t("settings.about.docs.desc")}</div>

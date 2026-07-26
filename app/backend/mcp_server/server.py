@@ -129,7 +129,10 @@ def _apply_labels_via_app(dataset_id: str, event_ids: np.ndarray, label: int) ->
         except urllib.error.HTTPError as exc:
             raise ValueError(f"label update rejected by backend: {exc.read().decode('utf-8', 'ignore')}") from exc
         except urllib.error.URLError as exc:
-            raise ValueError("ELS backend (run.bat) is not running") from exc
+            raise ValueError(
+                "ELS backend is not running - start it with the launcher for your "
+                "platform in app/ (run-windows.bat, run-macos.command or run-linux.sh)"
+            ) from exc
         total += int(res.get("updated", 0))
     return total
 
