@@ -7,17 +7,18 @@ Problèmes courants et comment les résoudre.
 
 ## L'application ne s'ouvre pas dans le navigateur
 
-- Vérifiez que **les deux** parties sont en cours d'exécution. Avec `app\run.bat`, c'est
-  automatique ; démarrées manuellement, vous avez besoin du back end (`python app.py`) **et**
-  de la partie navigateur (`npm run dev`) en cours d'exécution en même temps.
+- Vérifiez que **les deux** parties sont en cours d'exécution. Avec le lanceur de votre
+  plateforme, c'est automatique ; démarrées manuellement, vous avez besoin du back end
+  (`python app.py`) **et** de la partie navigateur (`npm run dev`) en cours d'exécution en
+  même temps.
 - Ouvrez **http://127.0.0.1:5173** (pas 5050). Le port 5050 est le back end et n'est pas
   destiné à être consulté directement.
-- Si le terminal qui exécute `app\run.bat` a été fermé, l'application s'arrête. Redémarrez-le.
+- Si le terminal qui exécute le lanceur a été fermé, l'application s'arrête. Redémarrez-le.
 
 ## Rien ne se passe quand je modifie un réglage du côté serveur
 
 Le back end ne se recharge **pas** automatiquement. Si vous avez modifié du code ou de la
-configuration du back end, arrêtez-le et redémarrez-le (fermez et relancez `app\run.bat`, ou
+configuration du back end, arrêtez-le et redémarrez-le (fermez et relancez le lanceur, ou
 redémarrez `python app.py`). La partie navigateur, en revanche, se rafraîchit d'elle-même.
 
 ## Un gros enregistrement est très lent à ouvrir

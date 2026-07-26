@@ -10,7 +10,7 @@ zum ersten Mal installieren. Dies müssen Sie nur einmal tun.
 
 | Element | Details |
 | --- | --- |
-| **Betriebssystem** | Windows, macOS oder Linux. Windows hat einen Ein-Klick-Starter; andere Systeme starten die App mit zwei Befehlen. |
+| **Betriebssystem** | Windows, macOS oder Linux. Jedes hat seinen eigenen Ein-Klick-Starter im Ordner `app`. |
 | **Ein Webbrowser** | Google Chrome wird empfohlen. Die App läuft im Browser. |
 | **Python 3.10** | Installiert über eine *conda*-Umgebung (unten erklärt). |
 | **Node.js 18 oder neuer** | Wird benötigt, um den Teil der App auszuführen, den Sie im Browser sehen. |

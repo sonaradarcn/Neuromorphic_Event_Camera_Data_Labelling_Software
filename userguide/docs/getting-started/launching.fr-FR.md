@@ -6,26 +6,61 @@
 Une fois le logiciel [installé](installation.md), voici comment le démarrer chaque fois que
 vous souhaitez l'utiliser.
 
-## La méthode facile (Windows)
+## La méthode facile : le lanceur en un clic
 
-Double-cliquez sur **`app\run.bat`** dans le dossier principal du projet, ou exécutez-le depuis
-un terminal :
+Le dossier `app` contient un lanceur par système d'exploitation. Choisissez le vôtre :
 
-```bat
-app\run.bat
-```
+=== "Windows"
 
-Ceci démarre les deux moitiés de l'application (le back end et la partie navigateur) puis
-ouvre automatiquement votre navigateur à l'adresse **http://127.0.0.1:5173**. `app\run.bat`
-trouve pour vous le bon environnement Python.
+    Double-cliquez sur **`run-windows.bat`** dans le dossier `app`, ou exécutez-le depuis
+    un terminal :
 
-Laissez la fenêtre de terminal noire ouverte pendant que vous travaillez — la fermer arrête
-l'application.
+    ```bat
+    cd app
+    run-windows.bat
+    ```
+
+=== "macOS"
+
+    Double-cliquez sur **`run-macos.command`** dans le Finder, ou exécutez-le depuis un
+    terminal :
+
+    ```bash
+    cd app
+    ./run-macos.command
+    ```
+
+    !!! note "La première fois sous macOS"
+        Si rien ne se passe lorsque vous double-cliquez, le fichier n'est peut-être pas
+        encore marqué comme exécutable. Exécutez `chmod +x run-macos.command` une fois. Si
+        vous avez téléchargé le projet sous forme de ZIP au lieu de le cloner, macOS peut
+        également refuser d'ouvrir le fichier ; faites un clic droit dessus et choisissez
+        **Ouvrir** la première fois pour l'autoriser.
+
+=== "Linux"
+
+    Exécutez-le depuis un terminal :
+
+    ```bash
+    cd app
+    ./run-linux.sh
+    ```
+
+    !!! note "S'il ne démarre pas"
+        Exécutez `chmod +x run-linux.sh` une fois pour marquer le fichier comme exécutable.
+        Sur une machine sans environnement de bureau, le lanceur ne peut pas ouvrir de
+        navigateur pour vous ; il affiche donc l'adresse à la place — ouvrez-la vous-même.
+
+Quel que soit le lanceur que vous utilisez, il fait les trois mêmes choses : il démarre les
+deux moitiés de l'application (le back end et la partie navigateur), il ouvre votre navigateur
+à l'adresse **http://127.0.0.1:5173**, et il trouve pour vous le bon environnement Python.
+
+Laissez la fenêtre de terminal ouverte pendant que vous travaillez. La fermer, ou appuyer sur
+++ctrl+c++, arrête toute l'application.
 
 ## La méthode manuelle (tout système d'exploitation)
 
-Si vous n'êtes pas sous Windows, ou si vous préférez démarrer les parties vous-même, ouvrez
-**deux** terminaux.
+Si vous préférez démarrer les deux parties vous-même, ouvrez **deux** terminaux.
 
 **Terminal 1 — le back end :**
 

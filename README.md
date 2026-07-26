@@ -4,8 +4,6 @@
 
 <p align="center">An interactive labelling tool for event-camera (neuromorphic) point-cloud data.</p>
 
-<p align="center"><strong>📖 <a href="https://sonaradarcn.github.io/Event-Label-Studio/">Read the User Guide</a></strong> — a step-by-step guide with screenshots for every feature.</p>
-
 <p align="center">
 	<a href="#"><img src="https://img.shields.io/badge/version-v0.1.1-blue.svg"></a>
 	<a href="#"><img src="https://img.shields.io/badge/python-3.10-3776AB.svg?logo=python&logoColor=white"></a>
@@ -85,7 +83,17 @@ cd app/frontend && npm run build      # outputs to dist/
 python app/backend/app.py             # open http://127.0.0.1:5050
 ```
 
-**Windows one-click** — run `app\run.bat` (browser mode).
+**One-click launch** — each platform has its own launcher in `app/`. It starts the backend and
+frontend together, opens the browser, and shuts both down when you stop it.
+
+| Platform | Launcher | How to start it |
+|---|---|---|
+| Windows | `app\run-windows.bat` | Double-click it, or run it from a terminal. |
+| macOS | `app/run-macos.command` | Double-click it in Finder, or `./run-macos.command`. |
+| Linux | `app/run-linux.sh` | `./run-linux.sh` (from a terminal). |
+
+On macOS and Linux, make the launcher executable once if your copy lost the permission bit:
+`chmod +x app/run-macos.command app/run-linux.sh`.
 
 ## Project Structure
 
@@ -102,7 +110,9 @@ Event-Label-Studio/
 │  │  ├─ video_render.py       # video / single-frame rendering
 │  │  └─ mcp_server/           # MCP server for AI-assisted labelling
 │  ├─ environment.yml          # conda environment definition
-│  └─ run.bat                  # Windows one-click launcher
+│  ├─ run-windows.bat          # one-click launcher (Windows)
+│  ├─ run-macos.command        # one-click launcher (macOS)
+│  └─ run-linux.sh             # one-click launcher (Linux)
 ├─ userguide/                  # user guide (Material for MkDocs, 10 languages)
 └─ README.md
 ```

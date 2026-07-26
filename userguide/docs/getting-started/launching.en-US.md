@@ -3,24 +3,59 @@
 Once the software is [installed](installation.md), here is how to start it each time
 you want to use it.
 
-## The easy way (Windows)
+## The easy way: the one-click launcher
 
-Double-click **`app\run.bat`** in the main project folder, or run it from a terminal:
+The `app` folder contains one launcher per operating system. Pick yours:
 
-```bat
-app\run.bat
-```
+=== "Windows"
 
-This starts both halves of the app (the back end and the browser part) and then opens
-your browser at **http://127.0.0.1:5173** automatically. `app\run.bat` finds the correct
-Python environment for you.
+    Double-click **`run-windows.bat`** inside the `app` folder, or run it from a
+    terminal:
 
-Leave the black terminal window open while you work — closing it stops the app.
+    ```bat
+    cd app
+    run-windows.bat
+    ```
+
+=== "macOS"
+
+    Double-click **`run-macos.command`** in Finder, or run it from a terminal:
+
+    ```bash
+    cd app
+    ./run-macos.command
+    ```
+
+    !!! note "The first time on macOS"
+        If nothing happens when you double-click, the file may not be marked as
+        runnable yet. Run `chmod +x run-macos.command` once. If you downloaded the
+        project as a ZIP rather than cloning it, macOS may also refuse to open the
+        file; right-click it and choose **Open** the first time to allow it.
+
+=== "Linux"
+
+    Run it from a terminal:
+
+    ```bash
+    cd app
+    ./run-linux.sh
+    ```
+
+    !!! note "If it will not start"
+        Run `chmod +x run-linux.sh` once to mark the file as runnable. On a machine
+        with no desktop, the launcher cannot open a browser for you, so it prints the
+        address instead — open it yourself.
+
+Whichever launcher you use, it does the same three things: it starts both halves of the
+app (the back end and the browser part), it opens your browser at
+**http://127.0.0.1:5173**, and it finds the correct Python environment for you.
+
+Leave the terminal window open while you work. Closing it, or pressing ++ctrl+c++,
+stops the whole app.
 
 ## The manual way (any operating system)
 
-If you are not on Windows, or you prefer to start the parts yourself, open **two**
-terminals.
+If you prefer to start the two parts yourself, open **two** terminals.
 
 **Terminal 1 — the back end:**
 

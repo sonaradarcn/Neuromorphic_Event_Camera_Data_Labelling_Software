@@ -7,7 +7,7 @@ Studio for the first time. You only have to do this once.
 
 | Item | Details |
 | --- | --- |
-| **Operating system** | Windows, macOS or Linux. Windows has a one-click launcher; other systems start the app with two commands. |
+| **Operating system** | Windows, macOS or Linux. Each has its own one-click launcher in the `app` folder. |
 | **A web browser** | Google Chrome is recommended. The app runs inside the browser. |
 | **Python 3.10** | Installed through a *conda* environment (explained below). |
 | **Node.js 18 or newer** | Needed to run the part of the app you see in the browser. |

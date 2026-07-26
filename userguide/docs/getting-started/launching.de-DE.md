@@ -6,26 +6,61 @@
 Sobald die Software [installiert](installation.md) ist, starten Sie sie jedes Mal so,
 wenn Sie sie verwenden möchten.
 
-## Der einfache Weg (Windows)
+## Der einfache Weg: der Ein-Klick-Starter
 
-Doppelklicken Sie auf **`app\run.bat`** im Hauptprojektordner oder führen Sie es von einem
-Terminal aus:
+Der Ordner `app` enthält einen Starter pro Betriebssystem. Wählen Sie Ihren:
 
-```bat
-app\run.bat
-```
+=== "Windows"
 
-Dies startet beide Hälften der App (das Back-End und den Browser-Teil) und öffnet dann
-automatisch Ihren Browser unter **http://127.0.0.1:5173**. `app\run.bat` findet die richtige
-Python-Umgebung für Sie.
+    Doppelklicken Sie im Ordner `app` auf **`run-windows.bat`** oder führen Sie es von
+    einem Terminal aus:
 
-Lassen Sie das schwarze Terminalfenster während der Arbeit geöffnet — beim Schließen wird
-die App gestoppt.
+    ```bat
+    cd app
+    run-windows.bat
+    ```
+
+=== "macOS"
+
+    Doppelklicken Sie im Finder auf **`run-macos.command`** oder führen Sie es von einem
+    Terminal aus:
+
+    ```bash
+    cd app
+    ./run-macos.command
+    ```
+
+    !!! note "Das erste Mal unter macOS"
+        Wenn beim Doppelklick nichts passiert, ist die Datei möglicherweise noch nicht als
+        ausführbar markiert. Führen Sie einmal `chmod +x run-macos.command` aus. Wenn Sie
+        das Projekt als ZIP heruntergeladen statt geklont haben, verweigert macOS
+        möglicherweise auch das Öffnen der Datei; klicken Sie sie beim ersten Mal mit der
+        rechten Maustaste an und wählen Sie **Öffnen**, um dies zu erlauben.
+
+=== "Linux"
+
+    Führen Sie es von einem Terminal aus:
+
+    ```bash
+    cd app
+    ./run-linux.sh
+    ```
+
+    !!! note "Wenn er nicht startet"
+        Führen Sie einmal `chmod +x run-linux.sh` aus, um die Datei als ausführbar zu
+        markieren. Auf einem Rechner ohne Desktop kann der Starter keinen Browser für Sie
+        öffnen, daher gibt er stattdessen die Adresse aus — öffnen Sie sie selbst.
+
+Welchen Starter Sie auch verwenden, er tut dieselben drei Dinge: Er startet beide Hälften
+der App (das Back-End und den Browser-Teil), er öffnet Ihren Browser unter
+**http://127.0.0.1:5173** und er findet die richtige Python-Umgebung für Sie.
+
+Lassen Sie das Terminalfenster während der Arbeit geöffnet. Wenn Sie es schließen oder
+++ctrl+c++ drücken, wird die gesamte App gestoppt.
 
 ## Der manuelle Weg (jedes Betriebssystem)
 
-Wenn Sie nicht unter Windows arbeiten oder es vorziehen, die Teile selbst zu starten,
-öffnen Sie **zwei** Terminals.
+Wenn Sie es vorziehen, die beiden Teile selbst zu starten, öffnen Sie **zwei** Terminals.
 
 **Terminal 1 — das Back-End:**
 

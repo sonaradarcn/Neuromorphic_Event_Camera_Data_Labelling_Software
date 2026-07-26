@@ -33,3 +33,7 @@ app/backend/active_project.json
 app/backend/mcp_config.json
 app/backend/mcp_status.json
 app/backend/mcp_oplog.jsonl
+
+# MkDocs build output
+site/
+userguide/site/

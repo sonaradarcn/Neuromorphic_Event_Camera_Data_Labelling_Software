@@ -10,7 +10,7 @@ Event Label Studio pour la première fois. Vous n'avez à le faire qu'une seule 
 
 | Élément | Détails |
 | --- | --- |
-| **Système d'exploitation** | Windows, macOS ou Linux. Windows dispose d'un lanceur en un clic ; les autres systèmes démarrent l'application avec deux commandes. |
+| **Système d'exploitation** | Windows, macOS ou Linux. Chacun dispose de son propre lanceur en un clic dans le dossier `app`. |
 | **Un navigateur web** | Google Chrome est recommandé. L'application s'exécute dans le navigateur. |
 | **Python 3.10** | Installé via un environnement *conda* (expliqué ci-dessous). |
 | **Node.js 18 ou plus récent** | Nécessaire pour exécuter la partie de l'application que vous voyez dans le navigateur. |

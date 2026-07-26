@@ -4,17 +4,18 @@ Common problems and how to fix them.
 
 ## The app won't open in the browser
 
-- Check that **both** parts are running. With `app\run.bat` this is automatic; started
+- Check that **both** parts are running. With the launcher for your platform this
+  is automatic; started
   manually, you need the back end (`python app.py`) **and** the browser part
   (`npm run dev`) running at the same time.
 - Open **http://127.0.0.1:5173** (not 5050). Port 5050 is the back end and is not meant
   to be viewed directly.
-- If the terminal that runs `app\run.bat` was closed, the app stops. Start it again.
+- If the terminal that runs the launcher was closed, the app stops. Start it again.
 
 ## Nothing happens when I change a setting on the server side
 
 The back end does **not** reload automatically. If you have changed back-end code or
-configuration, stop and restart it (close and re-run `app\run.bat`, or restart
+configuration, stop and restart it (close and re-run the launcher, or restart
 `python app.py`). The browser part, by contrast, refreshes on its own.
 
 ## A large recording is very slow to open
