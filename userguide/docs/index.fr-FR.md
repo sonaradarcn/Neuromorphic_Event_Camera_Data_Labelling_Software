@@ -19,6 +19,20 @@ suivre.
   <figcaption>Event Label Studio avec un enregistrement chargé dans la vue 3D.</figcaption>
 </figure>
 
+## Le principe, en deux animations
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="Animation : pourquoi l'axe temporel compte" loading="lazy"></iframe>
+  <figcaption>Aplatissez un enregistrement en une image et les deux objets se confondent ; rendez aux événements leur axe temporel et ils se séparent en deux couches.</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="Animation : une session d'annotation, du début à la fin" loading="lazy"></iframe>
+  <figcaption>Une session complète : charger un enregistrement, définir les classes, filtrer, choisir la méthode d'annotation, vérifier, exporter.</figcaption>
+</figure>
+
+Les deux animations se lancent seules et bouclent. Cliquez pour mettre en pause ou reprendre.
+
 ## Que pouvez-vous faire avec ?
 
 <div class="grid cards" markdown>

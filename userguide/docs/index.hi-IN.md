@@ -17,6 +17,20 @@
   <figcaption>3D दृश्य में एक रिकॉर्डिंग लोड किए हुए Event Label Studio।</figcaption>
 </figure>
 
+## दो एनिमेशन में इसका कार्य-सिद्धांत
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="एनिमेशन: समय-अक्ष क्यों आवश्यक है" loading="lazy"></iframe>
+  <figcaption>किसी रिकॉर्डिंग को एक चित्र में समतल कर दें तो दोनों वस्तुएँ आपस में मिल जाती हैं; घटनाओं को उनका अपना समय-अक्ष दे दें तो वे अलग-अलग परतों में बँट जाती हैं।</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="एनिमेशन: लेबलिंग सत्र, आरंभ से अंत तक" loading="lazy"></iframe>
+  <figcaption>एक पूरा सत्र: रिकॉर्डिंग लोड करना, क्लास तय करना, फ़िल्टर करना, लेबलिंग का तरीका चुनना, जाँचना, निर्यात करना।</figcaption>
+</figure>
+
+दोनों एनिमेशन स्वयं चलते और दोहराते हैं। रोकने या फिर से चलाने के लिए क्लिक करें।
+
 ## आप इससे क्या कर सकते हैं?
 
 <div class="grid cards" markdown>

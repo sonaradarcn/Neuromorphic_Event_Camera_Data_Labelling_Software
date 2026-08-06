@@ -17,6 +17,20 @@
   <figcaption>Event Label Studio مع تسجيل محمّل في عرض 3D.</figcaption>
 </figure>
 
+## كيف يعمل، في رسمين متحركين
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="رسم متحرك: لماذا يهمّ محور الزمن" loading="lazy"></iframe>
+  <figcaption>إذا سطّحت تسجيلاً إلى صورة واحدة اختلط الجسمان معاً؛ أما إذا أعطيت الأحداث محور الزمن الخاص بها فإنها تنفصل إلى طبقتين.</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="رسم متحرك: جلسة تسمية كاملة من البداية إلى النهاية" loading="lazy"></iframe>
+  <figcaption>جلسة كاملة: تحميل التسجيل، تحديد الفئات، التصفية، اختيار طريقة التسمية، المراجعة، التصدير.</figcaption>
+</figure>
+
+يعمل الرسمان تلقائياً ويتكرران. انقر لإيقاف أحدهما مؤقتاً أو متابعته.
+
 ## ما الذي يمكنك فعله به؟
 
 <div class="grid cards" markdown>

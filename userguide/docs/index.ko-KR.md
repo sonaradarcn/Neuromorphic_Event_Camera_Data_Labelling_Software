@@ -18,6 +18,20 @@
   <figcaption>3D 보기에 녹화를 불러온 Event Label Studio.</figcaption>
 </figure>
 
+## 두 개의 애니메이션으로 보는 원리
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="애니메이션: 시간축이 필요한 이유" loading="lazy"></iframe>
+  <figcaption>녹화를 한 장의 이미지로 눌러 담으면 두 물체가 섞이지만, 이벤트에 본래의 시간축을 주면 서로 다른 층으로 분리됩니다.</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="애니메이션: 라벨링 작업의 처음부터 끝까지" loading="lazy"></iframe>
+  <figcaption>라벨링 한 세션의 전 과정: 녹화 불러오기, 클래스 정의, 필터, 라벨링 방식 선택, 검토, 내보내기.</figcaption>
+</figure>
+
+두 애니메이션 모두 자동으로 재생되며 반복됩니다. 클릭하면 일시정지하거나 다시 재생할 수 있습니다.
+
 ## 이 도구로 무엇을 할 수 있나요?
 
 <div class="grid cards" markdown>

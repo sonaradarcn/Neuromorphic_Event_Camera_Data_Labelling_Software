@@ -9,6 +9,20 @@
   <figcaption>Event Label Studio 在 3D 视图中加载了一段录制文件。</figcaption>
 </figure>
 
+## 两段动画，快速看懂原理
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="动画：为什么需要时间轴" loading="lazy"></iframe>
+  <figcaption>把录制文件压平成一张图，两个物体会混在一起；给事件加上它们本来的时间轴，二者就落到了不同的层上。</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="动画：一次完整的标注流程" loading="lazy"></iframe>
+  <figcaption>一次标注从头到尾：导入录制文件、定义类别、过滤、选择标注方式、检查、导出。</figcaption>
+</figure>
+
+两段动画都会自动循环播放。点击可以暂停或继续。
+
 ## 你可以用它做什么？
 
 <div class="grid cards" markdown>

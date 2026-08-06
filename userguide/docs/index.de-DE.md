@@ -19,6 +19,20 @@ Programmierkenntnisse, um dem Handbuch zu folgen.
   <figcaption>Event Label Studio mit einer in der 3D-Ansicht geladenen Aufnahme.</figcaption>
 </figure>
 
+## Wie es funktioniert, in zwei Animationen
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="Animation: warum die Zeitachse zählt" loading="lazy"></iframe>
+  <figcaption>Presst man eine Aufnahme zu einem Bild zusammen, verschmelzen die beiden Objekte; gibt man den Ereignissen ihre eigene Zeitachse, liegen sie in getrennten Schichten.</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="Animation: eine Beschriftungssitzung von Anfang bis Ende" loading="lazy"></iframe>
+  <figcaption>Eine Sitzung von Anfang bis Ende: Aufnahme laden, Klassen festlegen, filtern, Beschriftungsweg wählen, prüfen, exportieren.</figcaption>
+</figure>
+
+Beide Animationen laufen von selbst und wiederholen sich. Ein Klick pausiert oder setzt fort.
+
 ## Was können Sie damit tun?
 
 <div class="grid cards" markdown>

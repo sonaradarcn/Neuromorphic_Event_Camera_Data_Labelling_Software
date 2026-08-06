@@ -12,6 +12,20 @@
   <figcaption>3D ビューに録画を読み込んだ Event Label Studio。</figcaption>
 </figure>
 
+## 2 つのアニメーションで見る仕組み
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="アニメーション：なぜ時間軸が必要なのか" loading="lazy"></iframe>
+  <figcaption>録画を 1 枚の画像に押しつぶすと 2 つの物体は混ざってしまいますが、イベント本来の時間軸を与えると別々の層に分かれます。</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="アニメーション：ラベル付けの一連の流れ" loading="lazy"></iframe>
+  <figcaption>ラベル付けの最初から最後まで：録画の読み込み、クラスの定義、フィルタ、ラベル付け方法の選択、確認、エクスポート。</figcaption>
+</figure>
+
+どちらのアニメーションも自動で再生され、繰り返します。クリックすると一時停止・再開できます。
+
 ## このツールでできること
 
 <div class="grid cards" markdown>

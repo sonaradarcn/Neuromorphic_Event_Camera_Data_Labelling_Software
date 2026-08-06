@@ -17,6 +17,20 @@
   <figcaption>Event Label Studio 已在 3D 檢視中載入一段錄製。</figcaption>
 </figure>
 
+## 兩段動畫，快速看懂原理
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="動畫：為什麼需要時間軸" loading="lazy"></iframe>
+  <figcaption>把錄製檔壓平成一張圖，兩個物體會混在一起；給事件加上它們原本的時間軸，兩者就落到了不同的層上。</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="動畫：一次完整的標註流程" loading="lazy"></iframe>
+  <figcaption>一次標註從頭到尾：匯入錄製檔、定義類別、篩選、選擇標註方式、檢查、匯出。</figcaption>
+</figure>
+
+兩段動畫都會自動循環播放。點擊可暫停或繼續。
+
 ## 你可以用它做什麼？
 
 <div class="grid cards" markdown>

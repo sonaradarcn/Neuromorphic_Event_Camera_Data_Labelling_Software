@@ -14,6 +14,20 @@ do not need any programming knowledge to follow it.
   <figcaption>Event Label Studio with a recording loaded in the 3D view.</figcaption>
 </figure>
 
+## How it works, in two animations
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m1-concept.html" title="Animation: why the time axis matters" loading="lazy"></iframe>
+  <figcaption>Flatten a recording into a picture and the two objects blend together; give the events their own time axis and they fall into separate layers.</figcaption>
+</figure>
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m8-workflow.html" title="Animation: one labeling session, end to end" loading="lazy"></iframe>
+  <figcaption>One labeling session from start to finish: load a recording, define the classes, filter, choose how to label, review, export.</figcaption>
+</figure>
+
+Both animations play on their own and loop. Click one to pause or resume it.
+
 ## What can you do with it?
 
 <div class="grid cards" markdown>
