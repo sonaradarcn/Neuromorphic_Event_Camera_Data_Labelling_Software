@@ -19,7 +19,12 @@ suivre.
   <figcaption>Event Label Studio avec un enregistrement chargé dans la vue 3D.</figcaption>
 </figure>
 
-## Le principe, en deux animations
+## Le principe, en trois animations
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="Animation : qu'est-ce qu'une caméra neuromorphique" loading="lazy"></iframe>
+  <figcaption>Une caméra ordinaire lit tout le capteur au rythme d'une horloge. Une caméra neuromorphique non : chaque pixel surveille sa propre luminosité et ne signale, seul et à la microseconde près, que le moment où cette luminosité change.</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="Animation : pourquoi l'axe temporel compte" loading="lazy"></iframe>
@@ -31,7 +36,7 @@ suivre.
   <figcaption>Une session complète : charger un enregistrement, définir les classes, filtrer, choisir la méthode d'annotation, vérifier, exporter.</figcaption>
 </figure>
 
-Les deux animations se lancent seules et bouclent. Cliquez pour mettre en pause ou reprendre.
+Les trois animations se lancent seules et bouclent. Cliquez pour mettre en pause ou reprendre.
 
 ## Que pouvez-vous faire avec ?
 

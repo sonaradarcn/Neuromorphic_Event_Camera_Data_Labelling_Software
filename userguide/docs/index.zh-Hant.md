@@ -17,7 +17,12 @@
   <figcaption>Event Label Studio 已在 3D 檢視中載入一段錄製。</figcaption>
 </figure>
 
-## 兩段動畫，快速看懂原理
+## 三段動畫，快速看懂原理
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="動畫：神經形態相機是什麼" loading="lazy"></iframe>
+  <figcaption>普通相機按時鐘把整塊感測器整片讀出。神經形態相機不是這樣：每個像素各自盯著自己的亮度，只在亮度發生變化時才回報，各報各的，精確到微秒。</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="動畫：為什麼需要時間軸" loading="lazy"></iframe>
@@ -29,7 +34,7 @@
   <figcaption>一次標註從頭到尾：匯入錄製檔、定義類別、篩選、選擇標註方式、檢查、匯出。</figcaption>
 </figure>
 
-兩段動畫都會自動循環播放。點擊可暫停或繼續。
+三段動畫都會自動循環播放。點擊可暫停或繼續。
 
 ## 你可以用它做什麼？
 

@@ -9,7 +9,12 @@
   <figcaption>Event Label Studio 在 3D 视图中加载了一段录制文件。</figcaption>
 </figure>
 
-## 两段动画，快速看懂原理
+## 三段动画，快速看懂原理
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="动画：神经形态相机是什么" loading="lazy"></iframe>
+  <figcaption>普通相机按时钟把整块传感器整片读出。神经形态相机不是这样：每个像素各自盯着自己的亮度，只在亮度发生变化时才上报，各报各的，精确到微秒。</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="动画：为什么需要时间轴" loading="lazy"></iframe>
@@ -21,7 +26,7 @@
   <figcaption>一次标注从头到尾：导入录制文件、定义类别、过滤、选择标注方式、检查、导出。</figcaption>
 </figure>
 
-两段动画都会自动循环播放。点击可以暂停或继续。
+三段动画都会自动循环播放。点击可以暂停或继续。
 
 ## 你可以用它做什么？
 

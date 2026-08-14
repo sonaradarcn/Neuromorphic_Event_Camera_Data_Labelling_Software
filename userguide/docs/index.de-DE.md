@@ -19,7 +19,12 @@ Programmierkenntnisse, um dem Handbuch zu folgen.
   <figcaption>Event Label Studio mit einer in der 3D-Ansicht geladenen Aufnahme.</figcaption>
 </figure>
 
-## Wie es funktioniert, in zwei Animationen
+## Wie es funktioniert, in drei Animationen
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="Animation: was eine neuromorphe Kamera ist" loading="lazy"></iframe>
+  <figcaption>Eine gewöhnliche Kamera liest den ganzen Sensor im Takt einer Uhr aus. Eine neuromorphe Kamera tut das nicht: Jedes Pixel beobachtet seine eigene Helligkeit und meldet sich, für sich allein und mikrosekundengenau, nur dann, wenn diese Helligkeit sich ändert.</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="Animation: warum die Zeitachse zählt" loading="lazy"></iframe>
@@ -31,7 +36,7 @@ Programmierkenntnisse, um dem Handbuch zu folgen.
   <figcaption>Eine Sitzung von Anfang bis Ende: Aufnahme laden, Klassen festlegen, filtern, Beschriftungsweg wählen, prüfen, exportieren.</figcaption>
 </figure>
 
-Beide Animationen laufen von selbst und wiederholen sich. Ein Klick pausiert oder setzt fort.
+Alle drei Animationen laufen von selbst und wiederholen sich. Ein Klick pausiert oder setzt fort.
 
 ## Was können Sie damit tun?
 

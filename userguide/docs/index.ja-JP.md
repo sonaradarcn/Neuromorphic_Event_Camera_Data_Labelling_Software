@@ -12,7 +12,12 @@
   <figcaption>3D ビューに録画を読み込んだ Event Label Studio。</figcaption>
 </figure>
 
-## 2 つのアニメーションで見る仕組み
+## 3 つのアニメーションで見る仕組み
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="アニメーション：ニューロモルフィックカメラとは" loading="lazy"></iframe>
+  <figcaption>通常のカメラはクロックに従ってセンサー全体を一括で読み出します。ニューロモルフィックカメラは違い、各画素が自分の明るさを見張り、その明るさが変化したときにだけ、それぞれ独立にマイクロ秒精度で報告します。</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="アニメーション：なぜ時間軸が必要なのか" loading="lazy"></iframe>
@@ -24,7 +29,7 @@
   <figcaption>ラベル付けの最初から最後まで：録画の読み込み、クラスの定義、フィルタ、ラベル付け方法の選択、確認、エクスポート。</figcaption>
 </figure>
 
-どちらのアニメーションも自動で再生され、繰り返します。クリックすると一時停止・再開できます。
+3 つのアニメーションはいずれも自動で再生され、繰り返します。クリックすると一時停止・再開できます。
 
 ## このツールでできること
 

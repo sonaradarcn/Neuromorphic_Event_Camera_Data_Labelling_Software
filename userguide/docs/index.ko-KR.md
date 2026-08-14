@@ -18,7 +18,12 @@
   <figcaption>3D 보기에 녹화를 불러온 Event Label Studio.</figcaption>
 </figure>
 
-## 두 개의 애니메이션으로 보는 원리
+## 세 개의 애니메이션으로 보는 원리
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="애니메이션: 뉴로모픽 카메라란 무엇인가" loading="lazy"></iframe>
+  <figcaption>일반 카메라는 클록에 맞춰 센서 전체를 한 번에 읽어냅니다. 뉴로모픽 카메라는 다릅니다. 각 픽셀이 자신의 밝기를 스스로 지켜보다가, 그 밝기가 변할 때만 마이크로초 단위로 각자 보고합니다.</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="애니메이션: 시간축이 필요한 이유" loading="lazy"></iframe>
@@ -30,7 +35,7 @@
   <figcaption>라벨링 한 세션의 전 과정: 녹화 불러오기, 클래스 정의, 필터, 라벨링 방식 선택, 검토, 내보내기.</figcaption>
 </figure>
 
-두 애니메이션 모두 자동으로 재생되며 반복됩니다. 클릭하면 일시정지하거나 다시 재생할 수 있습니다.
+세 애니메이션 모두 자동으로 재생되며 반복됩니다. 클릭하면 일시정지하거나 다시 재생할 수 있습니다.
 
 ## 이 도구로 무엇을 할 수 있나요?
 

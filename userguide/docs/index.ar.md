@@ -17,7 +17,12 @@
   <figcaption>Event Label Studio مع تسجيل محمّل في عرض 3D.</figcaption>
 </figure>
 
-## كيف يعمل، في رسمين متحركين
+## كيف يعمل، في ثلاثة رسوم متحركة
+
+<figure class="anim-figure" markdown="span">
+  <iframe class="anim" src="../assets/anim/m9-sensor.html" title="رسم متحرك: ما هي الكاميرا العصبية الشكل" loading="lazy"></iframe>
+  <figcaption>الكاميرا العادية تقرأ المستشعر كاملاً وفق ساعة زمنية. أما الكاميرا العصبية الشكل فلا تفعل ذلك: كل بكسل يراقب سطوعه الخاص، ولا يُبلّغ إلا عند تغيّر ذلك السطوع، كلٌّ على حدة وبدقة الميكروثانية.</figcaption>
+</figure>
 
 <figure class="anim-figure" markdown="span">
   <iframe class="anim" src="../assets/anim/m1-concept.html" title="رسم متحرك: لماذا يهمّ محور الزمن" loading="lazy"></iframe>
@@ -29,7 +34,7 @@
   <figcaption>جلسة كاملة: تحميل التسجيل، تحديد الفئات، التصفية، اختيار طريقة التسمية، المراجعة، التصدير.</figcaption>
 </figure>
 
-يعمل الرسمان تلقائياً ويتكرران. انقر لإيقاف أحدهما مؤقتاً أو متابعته.
+تعمل الرسوم الثلاثة تلقائياً وتتكرر. انقر لإيقاف أحدها مؤقتاً أو متابعته.
 
 ## ما الذي يمكنك فعله به؟
 
